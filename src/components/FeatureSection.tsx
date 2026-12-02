@@ -120,12 +120,16 @@ export const FeatureSection: React.FC<Props> = ({ id = "feature" }) => {
                                     <Ticket className="h-4 w-4 text-orange-400" />
                                     <span className="text-sm font-bold text-white">{guided.price}</span>
                                 </div>
-                                <div className="inline-flex items-center rounded-full border border-orange-500/20 bg-orange-500/10 px-4 py-2.5 text-xs font-semibold text-orange-300">
-                                    {guided.memberDiscount}
-                                </div>
-                                <div className="inline-flex items-center rounded-full border border-orange-500/20 bg-orange-500/10 px-4 py-2.5 text-xs font-semibold text-orange-300">
-                                    {guided.courseBonus}
-                                </div>
+                                {!mondaySocial && (
+                                    <>
+                                        <div className="inline-flex items-center rounded-full border border-orange-500/20 bg-orange-500/10 px-4 py-2.5 text-xs font-semibold text-orange-300">
+                                            {guided.memberDiscount}
+                                        </div>
+                                        <div className="inline-flex items-center rounded-full border border-orange-500/20 bg-orange-500/10 px-4 py-2.5 text-xs font-semibold text-orange-300">
+                                            {guided.courseBonus}
+                                        </div>
+                                    </>
+                                )}
                             </div>
 
                             <a
