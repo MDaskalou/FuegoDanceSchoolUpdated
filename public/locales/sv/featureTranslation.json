@@ -18,6 +18,12 @@
       "Kom solo eller med partner och dansa för att ha roligt"
     ]
   },
+  "mondaySocial": {
+    "title": "Monday Social",
+    "dates": "Måndagar, 14 december–11 januari",
+    "subtitle": "Kom och dansa bachata med oss på måndagskvällarna.",
+    "bachata": "100% Bachata hela kvällen"
+  },
   "comingSoon": "Kommer snart",
   "seeAllEvents": "Se alla events"
 }
