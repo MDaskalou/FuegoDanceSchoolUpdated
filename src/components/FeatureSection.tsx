@@ -26,7 +26,10 @@ export const FeatureSection: React.FC<Props> = ({ id = "feature" }) => {
     const [mondaySocial, setMondaySocial] = useState(false);
 
     useEffect(() => {
-        const update = () => setMondaySocial(isMondaySocialPeriod(new Date()));
+        const isNetlifyPreview = /^deploy-preview-\d+--fuegodanceschoolv2\.netlify\.app$/.test(window.location.hostname);
+        const previewRequested = isNetlifyPreview
+            && new URLSearchParams(window.location.search).get("preview") === "monday-social";
+        const update = () => setMondaySocial(previewRequested || isMondaySocialPeriod(new Date()));
         update();
         const timer = window.setInterval(update, 60_000);
         return () => window.clearInterval(timer);
