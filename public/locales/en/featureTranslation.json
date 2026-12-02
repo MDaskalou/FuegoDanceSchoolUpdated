@@ -18,6 +18,12 @@
       "Come solo or with a partner and dance for fun"
     ]
   },
+  "mondaySocial": {
+    "title": "Monday Social",
+    "dates": "Mondays, 14 December–11 January",
+    "subtitle": "Join us for an evening of Bachata social dancing.",
+    "bachata": "100% Bachata all evening"
+  },
   "comingSoon": "Coming soon",
   "seeAllEvents": "See all events"
 }
