@@ -11,3 +11,11 @@ export function resolveGtmId(
 }
 
 export const GTM_ID = resolveGtmId();
+
+const configuredGa4Id = process.env.NEXT_PUBLIC_GA4_ID?.trim() ?? "";
+const validConfiguredGa4Id = /^G-[A-Z0-9]+$/.test(configuredGa4Id);
+export const GA4_ID = validConfiguredGa4Id ? configuredGa4Id : "G-50ZS3FYVBM";
+
+// A custom container must declare its destination so withdrawal disables the right tag.
+export const ANALYTICS_ENABLED = process.env.NEXT_PUBLIC_ANALYTICS_ENABLED !== "false" &&
+    (GTM_ID === FALLBACK_GTM_ID || validConfiguredGa4Id);

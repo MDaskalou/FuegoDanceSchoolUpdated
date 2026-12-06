@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Lato, Great_Vibes } from "next/font/google";
-import { GoogleTagManager } from "@next/third-parties/google";
+import ConsentAnalytics from "@/components/ConsentAnalytics";
 import "@/app/globals.css";
 import Script from "next/script";
 import TranslationProvider from "@/i18n/TranslationProvider";
@@ -8,8 +8,8 @@ import { Footer } from "@/components/Footer";
 import CookieConsent from "@/components/CookieConsent";
 import { Navbar } from "@/components/Navbar";
 import initTranslations, { APP_NAMESPACES } from "@/i18n";
-import { CONSENT_MODE_BOOTSTRAP } from "@/lib/consentBootstrap.mjs";
-import { GTM_ID } from "@/lib/gtm";
+import { buildConsentBootstrap } from "@/lib/consentBootstrap.mjs";
+import { ANALYTICS_ENABLED, GA4_ID, GTM_ID } from "@/lib/gtm";
 import { buildRootMetadata } from "@/lib/seo";
 
 const playfair = Playfair_Display({
@@ -55,25 +55,15 @@ export default async function RootLayout({
 
     return (
         <html lang={params.lang} className="scroll-smooth">
-            <GoogleTagManager gtmId={GTM_ID} />
             <body
                 className={`${playfair.variable} ${lato.variable} ${greatVibes.variable} font-sans bg-[#121212] text-white antialiased`}
             >
-                {/* beforeInteractive körs före GoogleTagManager (afterInteractive), inklusive återställning från localStorage. */}
+                {/* Establish the consent gate before any optional tag can load. */}
                 <Script id="google-consent-mode" strategy="beforeInteractive">
-                    {CONSENT_MODE_BOOTSTRAP}
+                    {buildConsentBootstrap(GA4_ID)}
                 </Script>
 
-                {/*
-                  Noscript-innehåll parsas inte som DOM när JS är på.
-                  dangerouslySetInnerHTML gör att server och klient renderar samma sträng
-                  och undviker hydration mismatch på iframe-elementet.
-                */}
-                <noscript
-                    dangerouslySetInnerHTML={{
-                        __html: `<iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe>`,
-                    }}
-                />
+                <ConsentAnalytics gtmId={GTM_ID} enabled={ANALYTICS_ENABLED} />
 
                 <TranslationProvider
                     namespaces={APP_NAMESPACES}

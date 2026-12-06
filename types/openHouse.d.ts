@@ -35,7 +35,7 @@ declare module "@/lib/openHouseShared.mjs" {
 
     export function analyticsConsentGranted(
         consent: string | null,
-        preferencesJson: string | null
+        now?: number
     ): boolean;
 
     export function shouldTrackLead(

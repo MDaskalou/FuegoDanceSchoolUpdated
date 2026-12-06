@@ -7,7 +7,6 @@ import {
     COURSE_KEYS,
     REFERRAL_KEYS,
     ROLE_KEYS,
-    analyticsConsentGranted,
     buildGenerateLeadEvent,
     clearRegistrationAttempt,
     getOpenHouseFieldErrors,
@@ -237,10 +236,7 @@ export default function OpenHouseForm() {
 
             if (
                 submissionState === "created" &&
-                analyticsConsentGranted(
-                    localStorage.getItem("cookieConsent"),
-                    localStorage.getItem("cookiePreferences")
-                ) &&
+                window.fuegoConsent?.allowed() === true &&
                 shouldTrackLead(sessionStorage, registrationId, true)
             ) {
                 const dataLayer = (window.dataLayer = window.dataLayer || []);

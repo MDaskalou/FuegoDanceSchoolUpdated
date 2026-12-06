@@ -50,12 +50,7 @@ export default function PrivacyPolicyClient() {
                                 </strong>{" "}
                                 {t("sections.howWeUse.analytics")}
                             </li>
-                            <li>
-                                <strong className="text-white">
-                                    {t("sections.howWeUse.marketingLabel")}:
-                                </strong>{" "}
-                                {t("sections.howWeUse.marketing")}
-                            </li>
+
                         </ul>
                     </section>
 
@@ -98,6 +93,12 @@ export default function PrivacyPolicyClient() {
                             {t("sections.contact.location")}
                         </p>
                     </section>
+                    {['retention', 'forms'].map(key => (
+                        <section key={key}>
+                            <h2 className="mb-3 text-xl font-bold text-white">{t(`sections.${key}.title`)}</h2>
+                            <p>{t(`sections.${key}.body`)}</p>
+                        </section>
+                    ))}
                 </div>
             </div>
         </section>

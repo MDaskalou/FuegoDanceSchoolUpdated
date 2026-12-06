@@ -1,3 +1,5 @@
+import { parseConsent } from "./consent.mjs";
+
 export const COURSE_KEYS = [
     "level-1",
     "level-2",
@@ -148,15 +150,8 @@ export function clearRegistrationAttempt(storage) {
     storage.removeItem(ATTEMPT_KEY);
 }
 
-export function analyticsConsentGranted(consent, preferencesJson) {
-    if (consent === "all") return true;
-    if (consent !== "custom") return false;
-    try {
-        const parsed = JSON.parse(preferencesJson || "null");
-        return Boolean(parsed) && parsed.analytics === true;
-    } catch {
-        return false;
-    }
+export function analyticsConsentGranted(consentRecord, now = Date.now()) {
+    return parseConsent(consentRecord, now)?.analytics === true;
 }
 
 export function shouldTrackLead(storage, registrationId, leadRecorded) {

@@ -1,6 +1,6 @@
 {
   "title": "Privacy Policy & Cookies",
-  "lastUpdated": "Last updated: 14 August 2026",
+  "lastUpdated": "Last updated: 5 December 2026",
   "sections": {
     "controller": {
       "title": "1. Data controller",
@@ -8,29 +8,27 @@
     },
     "cookies": {
       "title": "2. What are cookies?",
-      "body": "A cookie is a small text file that the website you visit asks to store on your computer, tablet or phone. Cookies and similar technologies are used to provide functionality and, if you consent, for analytics and marketing."
+      "body": "Cookies and similar technologies are used for website functions and, if you allow it, analytics. Your cookie choice is stored in your browser’s localStorage. Newsletter subscription is a separate choice."
     },
     "howWeUse": {
       "title": "3. How we use cookies",
-      "intro": "We use cookies in three categories:",
+      "intro": "We distinguish between necessary storage and optional analytics:",
       "necessaryLabel": "Necessary",
-      "necessary": "Required for the website to work technically, for example remembering your consent choice (stored in the browser’s localStorage).",
+      "necessary": "Storage needed to remember your cookie choice. Security and booking features are handled separately from analytics.",
       "analyticsLabel": "Analytics & performance",
-      "analytics": "With your consent we use tools such as Google Analytics via Google Tag Manager to understand how visitors use the site and improve content.",
-      "marketingLabel": "Marketing",
-      "marketing": "With your consent, cookies may be used for relevant advertising on other platforms based on your visit to us."
+      "analytics": "After analytics consent, Google Analytics through Google Tag Manager measures page views, engagement, traffic sources and defined clicks and registrations. Analytics consent does not enable personalised advertising."
     },
     "tools": {
       "title": "4. Tools and third parties",
-      "body": "We use Google Tag Manager (GTM-5MHP987L) to load measurement and marketing tools, including Google Analytics and any Google advertising services. The provider is Google Ireland Limited / Google LLC. Data may be transferred outside the EU/EEA; Google then uses appropriate safeguards under applicable rules."
+      "body": "We use Google Tag Manager (GTM-5MHP987L) and Google Analytics (G-50ZS3FYVBM). Measurement may include page address, title, referrer or campaign, technical browser/device information, pseudonymous identifiers and on-site events. Names, email addresses and form messages must not be sent to Analytics. Google provides these services under the applicable product agreements. Data may be processed outside the EEA; contact us for information about the applicable transfer terms. We do not guarantee EU-only storage."
     },
     "legalBasis": {
       "title": "5. Legal basis",
-      "body": "Necessary cookies and storage required for operation are based on our legitimate interest in providing a working website. Analytics and marketing cookies are based on your consent, which you can give, change or withdraw via the cookie banner."
+      "body": "Analytics measurement is based on your consent. Storing or accessing information on your device is assessed separately under cookie rules; strictly necessary storage may be exempt from the consent requirement. Such an exemption does not replace the requirement for a legal basis for any personal data processing."
     },
     "manage": {
       "title": "6. Managing your settings",
-      "body": "You can change or withdraw your consent at any time via the Cookie settings link in the footer. This reopens the cookie banner. Your choice is stored locally in your browser (localStorage), not as a regular cookie."
+      "body": "You can change or withdraw analytics consent through Cookie settings in the footer. Your choice is stored for 180 days and must be renewed after that period or when a new choice is required. Withdrawal stops further Analytics measurement and clears Analytics cookies on our domain. The page reloads automatically; unsaved form fields may be lost. Withdrawal does not affect the lawfulness of earlier processing. Contact us separately to request erasure of data already collected."
     },
     "rights": {
       "title": "7. Your rights",
@@ -41,6 +39,14 @@
       "body": "If you have questions about cookies or personal data, please contact us.",
       "email": "Email: info@fuegodanceschool.se",
       "location": "Location: Gothenburg, Sweden"
+    },
+    "retention": {
+      "title": "9. Analytics retention",
+      "body": "GA4 is configured to retain detailed event and user data for two months without resetting retention on new activity. This does not affect most aggregated standard reports. Analytics cookies (_ga and _ga_…) are configured for a maximum lifetime of 60 days without renewal on return visits. Your cookie choice’s 180 days is a separate period. Withdrawing analytics consent does not automatically erase historical data held by Google."
+    },
+    "forms": {
+      "title": "10. Registrations, bookings and newsletter",
+      "body": "The open house form collects details including name, email, dance role, course interests, referral and an optional message for practical follow-up before the event. Details are stored in Google Sheets; under our procedure only the school’s responsible operator has access. Registration details are to be deleted after the open house. Do not enter sensitive information in the message field. Course bookings are handled in Coursely. The form uses Cloudflare Turnstile to protect against automated submissions. Newsletter subscription is separate and covers course starts, workshops and events when relevant, without a fixed schedule. Subscription details are stored in Google Sheets and messages are sent using the company’s Gmail. Reply “Unsubscribe” to stop receiving the newsletter; we remove you from the active mailing list before the next mailing. Contact us with questions about retention and erasure in these operational processes."
     }
   }
 }

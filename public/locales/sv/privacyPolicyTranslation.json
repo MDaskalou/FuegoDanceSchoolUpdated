@@ -1,6 +1,6 @@
 {
   "title": "Integritetspolicy & Cookies",
-  "lastUpdated": "Senast uppdaterad: 14 augusti 2026",
+  "lastUpdated": "Senast uppdaterad: 5 december 2026",
   "sections": {
     "controller": {
       "title": "1. Personuppgiftsansvarig",
@@ -8,29 +8,27 @@
     },
     "cookies": {
       "title": "2. Vad är cookies?",
-      "body": "En cookie (kaka) är en liten textfil som webbplatsen du besöker begär att få spara på din dator, surfplatta eller mobiltelefon. Cookies och liknande tekniker används för att ge dig tillgång till funktioner och, om du samtycker, för analys och marknadsföring."
+      "body": "Cookies och liknande tekniker används för webbplatsfunktioner och, om du godkänner det, statistik. Ditt cookieval sparas i webbläsarens localStorage. En nyhetsbrevsprenumeration är ett separat val."
     },
     "howWeUse": {
       "title": "3. Hur använder vi cookies?",
-      "intro": "Vi använder cookies i tre kategorier:",
+      "intro": "Vi skiljer mellan nödvändig lagring och valfri statistik:",
       "necessaryLabel": "Nödvändiga",
-      "necessary": "Krävs för att webbplatsen ska fungera tekniskt, till exempel för att komma ihåg ditt samtyckesval (sparat i webbläsarens localStorage).",
+      "necessary": "Lagring som behövs för att komma ihåg ditt cookieval. Säkerhets- och bokningsfunktioner hanteras separat från statistik.",
       "analyticsLabel": "Analys & prestanda",
-      "analytics": "Med ditt samtycke använder vi verktyg som Google Analytics via Google Tag Manager för att förstå hur besökare använder sidan och förbättra innehållet.",
-      "marketingLabel": "Marknadsföring",
-      "marketing": "Med ditt samtycke kan cookies användas för relevant annonsering på andra plattformar baserat på ditt besök hos oss."
+      "analytics": "Google Analytics via Google Tag Manager används efter godkänt statistiksamtycke för sidvisningar, engagemang, trafikkällor och definierade klick och anmälningar. Statistikvalet aktiverar inte personanpassade annonser."
     },
     "tools": {
       "title": "4. Verktyg och tredje parter",
-      "body": "Vi använder Google Tag Manager (GTM-5MHP987L) för att ladda mät- och marknadsföringsverktyg, inklusive Google Analytics och eventuella annonstjänster från Google. Leverantören är Google Ireland Limited / Google LLC. Uppgifter kan överföras utanför EU/EES; Google använder då lämpliga skyddsåtgärder enligt gällande regler."
+      "body": "Vi använder Google Tag Manager (GTM-5MHP987L) och Google Analytics (G-50ZS3FYVBM). Mätningen kan omfatta sidadress, sidrubrik, hänvisning eller kampanj, tekniska uppgifter om webbläsare/enhet, pseudonyma identifierare och händelser på sidan. Namn, e-post och formulärmeddelanden ska inte skickas till Analytics. Google tillhandahåller tjänsterna enligt tillämpliga produktavtal. Data kan behandlas utanför EU/EES; kontakta oss för information om tillämpliga överföringsvillkor. Vi lämnar ingen garanti om enbart EU-lagring."
     },
     "legalBasis": {
       "title": "5. Rättslig grund",
-      "body": "Nödvändiga cookies och lagring som krävs för drift baseras på vårt berättigade intresse av att tillhandahålla en fungerande webbplats. Analys- och marknadsföringscookies baseras på ditt samtycke, som du kan ge, ändra eller återkalla via cookie-bannern."
+      "body": "Statistikmätning grundas på ditt samtycke. Lagring eller läsning i din enhet bedöms separat enligt reglerna om cookies; strikt nödvändig lagring kan vara undantagen från samtyckeskravet. Ett sådant undantag ersätter inte kravet på rättslig grund för eventuell personuppgiftsbehandling."
     },
     "manage": {
       "title": "6. Hantera dina inställningar",
-      "body": "Du kan när som helst ändra eller återkalla ditt samtycke via länken Cookie-inställningar i sidfoten. Då öppnas cookie-bannern igen. Ditt val sparas lokalt i din webbläsare (localStorage), inte som en vanlig cookie."
+      "body": "Du kan ändra eller återkalla statistikvalet via Cookie-inställningar i sidfoten. Valet sparas i 180 dagar och behöver förnyas efter den tiden eller när ett nytt val krävs. Vid återkallande stoppas fortsatt Analytics-mätning och Analytics-cookies på vår domän rensas. Sidan laddas automatiskt om; osparade formulärfält kan försvinna. Återkallande ändrar inte lagligheten av tidigare behandling. Kontakta oss separat vid en begäran om radering av redan insamlade uppgifter."
     },
     "rights": {
       "title": "7. Dina rättigheter",
@@ -41,6 +39,14 @@
       "body": "Har du frågor om cookies eller personuppgifter är du välkommen att kontakta oss.",
       "email": "E-post: info@fuegodanceschool.se",
       "location": "Plats: Göteborg, Sverige"
+    },
+    "retention": {
+      "title": "9. Lagring av statistik",
+      "body": "GA4 är inställt på två månaders lagring av detaljerade händelse- och användaruppgifter, utan återställning vid ny aktivitet. Det påverkar inte de flesta aggregerade standardrapporter. Analytics-cookies (_ga och _ga_…) konfigureras med högst 60 dagars livslängd utan förlängning vid återbesök. Cookievalets 180 dagar är en separat period. Att återkalla statistikvalet raderar inte automatiskt historiska uppgifter hos Google."
+    },
+    "forms": {
+      "title": "10. Anmälningar, bokning och nyhetsbrev",
+      "body": "Öppet hus-formuläret samlar bland annat namn, e-post, dansroll, kursintressen, hur du hittat oss och eventuellt meddelande för praktisk uppföljning inför tillfället. Uppgifterna sparas i Google Sheets; endast skolans ansvarige har åtkomst enligt vår rutin. Anmälningsuppgifterna ska raderas efter genomfört öppet hus. Skicka inte känsliga uppgifter i meddelandefältet. Kursbokningar hanteras i Coursely. Formuläret använder Cloudflare Turnstile som skydd mot automatiska inskick. Nyhetsbrevsanmälan är separat och avser mejl om kursstarter, workshops och event vid aktuella tillfällen, utan fast intervall. Prenumerationsuppgifter sparas i Google Sheets och utskick hanteras via företagets Gmail. Du kan avregistrera dig genom att svara ”Avregistrera”; vi tar då bort dig från den aktiva utskickslistan före nästa utskick. Kontakta oss för frågor om lagring och radering i dessa verksamhetsflöden."
     }
   }
 }
