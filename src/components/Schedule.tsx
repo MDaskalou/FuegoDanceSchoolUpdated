@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getServerT } from "@/i18n";
 import scheduleBg from "../../public/img/Schedule/Scheduleimg.jpg";
+import ScheduleAvailability from "@/components/ScheduleAvailability";
 
 interface Course {
     dayKey: string;
@@ -77,6 +78,7 @@ export default async function ScheduleSection({ lang }: ScheduleSectionProps) {
     const dayKeys: string[] = ["dayMonday", "dayTuesday", "dayWednesday", "dayThursday"];
 
     return (
+        <ScheduleAvailability lang={lang}>
         <section
             id="schedule"
             className="relative py-16 sm:py-24 bg-[#1a1a1a] text-white"
@@ -157,5 +159,6 @@ export default async function ScheduleSection({ lang }: ScheduleSectionProps) {
                 </div>
             </div>
         </section>
+        </ScheduleAvailability>
     );
 }

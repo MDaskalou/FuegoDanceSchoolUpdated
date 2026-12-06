@@ -12,7 +12,8 @@ const stockholmDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stock
 
 function isMondaySocialPeriod(now: Date) {
     const date = stockholmDate.format(now);
-    return date >= "2026-12-14" && date <= "2027-01-11";
+    // Promote the holiday schedule before the first event on 14 December.
+    return date >= "2026-12-06" && date <= "2027-01-11";
 }
 
 interface Props {

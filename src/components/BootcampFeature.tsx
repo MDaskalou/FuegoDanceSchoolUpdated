@@ -29,20 +29,21 @@ type FeaturedPromo = {
 
 const PROMOS: FeaturedPromo[] = [
     {
-        id: "intensive",
-        eyebrowSv: "Utvalt · Vecka 49–50",
-        eyebrowEn: "Featured · Week 49–50",
-        titleSv: "2 Week Intensive Course",
-        titleEn: "2 Week Intensive Course",
-        subtitleSv: "Vecka 49–50 · Alla lektioner 18:30–20:30 · Solo 500 KR · Par 900 KR",
-        subtitleEn: "Week 49–50 · All classes 18:30–20:30 · Solo 500 KR · Couple 900 KR",
-        imageSrc: "/img/Feature/TwoWeekIntensiveCourse.jpg",
-        imageAltSv: "2 Week Intensive Course – Vecka 49–50",
-        imageAltEn: "2 Week Intensive Course – Week 49–50",
+        id: "monday-social",
+        eyebrowSv: "Utvalt · Monday Social",
+        eyebrowEn: "Featured · Monday Social",
+        titleSv: "Monday Social",
+        titleEn: "Monday Social",
+        subtitleSv: "Måndagar 14 december–11 januari · 18:00–21:00 · 100% Bachata · 80 kr",
+        subtitleEn: "Mondays 14 December–11 January · 18:00–21:00 · 100% Bachata · 80 SEK",
+        imageSrc: "/img/Feature/MondaySocial.jpg",
+        imageAltSv: "Monday Social – Måndagar 14 december–11 januari",
+        imageAltEn: "Monday Social – Mondays 14 December–11 January",
         imageBg: "bg-[#2a0a0f]",
-        ctaSv: "Boka en plats",
-        ctaEn: "Book a spot",
-        href: (lang) => `/${lang}/courses`,
+        ctaSv: "Mer info & boka",
+        ctaEn: "More info & book",
+        href: () => "https://app.coursely.se/checkout/FuegoDance/dropinPackages",
+        external: true,
     },
     {
         id: "gift-card",
@@ -146,13 +147,13 @@ export const BootcampFeature = () => {
                                 <div key={promo.id} className="min-w-0 flex-[0_0_100%]">
                                     <div className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#141414] shadow-[0_20px_60px_rgba(0,0,0,0.4)]">
                                         <div
-                                            className={`relative aspect-[16/9] w-full overflow-hidden ${promo.imageBg}`}
+                                            className={`relative ${promo.id === "monday-social" ? "aspect-[2033/774]" : "aspect-[16/9]"} w-full overflow-hidden ${promo.imageBg}`}
                                         >
                                             <Image
                                                 src={promo.imageSrc}
                                                 alt={isEnglish ? promo.imageAltEn : promo.imageAltSv}
                                                 fill
-                                                priority={promo.id === "intensive"}
+                                                priority={promo.id === "monday-social"}
                                                 sizes="(max-width: 768px) 100vw, 1024px"
                                                 className="object-contain object-center"
                                             />
