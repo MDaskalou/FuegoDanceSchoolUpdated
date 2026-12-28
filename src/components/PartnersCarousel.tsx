@@ -110,14 +110,15 @@ export default function PartnersCarousel({ partners, labels }: PartnersCarouselP
     const duration = Math.max(partners.length, 1) * 12;
 
     return (
-        <div className="group mt-10 snap-x snap-mandatory overflow-x-auto overscroll-x-contain pb-4 sm:overflow-hidden sm:pb-0">
+        <div className="fuego-marquee group mt-10 snap-x snap-mandatory overflow-x-auto overscroll-x-contain pb-4 sm:overflow-hidden sm:pb-0">
             <div
-                className="flex w-max items-stretch sm:animate-scroll motion-reduce:animate-none group-hover:[animation-play-state:paused]"
+                className="fuego-marquee-track flex w-max items-stretch sm:animate-scroll motion-reduce:animate-none group-hover:[animation-play-state:paused]"
                 style={partners.length > 1 ? { animationDuration: `${duration}s` } : undefined}
             >
                 {loop.map((partner, index) => (
                     <div
                         key={`${partner.name}-${index}`}
+                        data-fuego-marquee-copy={index >= partners.length ? "" : undefined}
                         className={`w-[280px] shrink-0 snap-start pr-8 sm:w-[340px] sm:pr-14 ${index >= partners.length ? "hidden sm:block" : ""}`}
                     >
                         <PartnerCard partner={partner} labels={labels} />

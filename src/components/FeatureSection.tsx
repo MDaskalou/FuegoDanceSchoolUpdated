@@ -51,7 +51,7 @@ export const FeatureSection: React.FC<Props> = ({ id = "feature" }) => {
                     ? "Simple social dancing on Sundays – no classes, no pressure. Just come and have fun on the floor."
                     : "Enkel socialdans på söndagar – inga lektioner, inget krav. Bara kom och ha kul på golvet.",
             }),
-            time: mondaySocial ? "18:00 – 21:00" : t("guidedSocial.time", { defaultValue: "15:00 – 18:00" }),
+            time: mondaySocial ? "18:00 - 21:00" : t("guidedSocial.time", { defaultValue: "17:00–20:00" }),
             price: t("guidedSocial.price", { defaultValue: isEnglish ? "80 SEK" : "80 kr" }),
             memberDiscount: t("guidedSocial.memberDiscount", {
                 defaultValue: isEnglish ? "50% off for all members" : "50% rabatt för alla medlemmar",
@@ -72,7 +72,7 @@ export const FeatureSection: React.FC<Props> = ({ id = "feature" }) => {
 
     return (
         <section id={id} className="relative py-12 sm:py-16 text-white overflow-hidden">
-            <div className="container mx-auto max-w-6xl px-4 relative z-10">
+            <div data-fuego-reveal className="container mx-auto max-w-6xl px-4 relative z-10">
                 <div className="group overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#141414] shadow-[0_20px_60px_rgba(0,0,0,0.4)] transition-all duration-500 hover:border-orange-500/20 hover:shadow-[0_24px_70px_rgba(249,115,22,0.1)]">
                     {/* Banner – full bredd, naturligt bildformat */}
                     <div className={`relative w-full overflow-hidden ${mondaySocial ? "aspect-[2033/774]" : "aspect-[16/9] sm:aspect-[21/9]"}`}>
@@ -98,6 +98,16 @@ export const FeatureSection: React.FC<Props> = ({ id = "feature" }) => {
                         <p className="mb-6 max-w-2xl text-base sm:text-lg text-gray-300 leading-relaxed">
                             {guided.subtitle}
                         </p>
+
+                        {!mondaySocial && (
+                            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-orange-500/25 bg-orange-500/5 px-4 py-4">
+                                <span className="font-semibold text-orange-300">{t("guidedSocial.workshopTitle")}</span>
+                                <div className="flex flex-wrap gap-3 text-sm text-gray-200">
+                                    <span className="inline-flex items-center gap-2"><Clock className="h-4 w-4 text-orange-400" />{t("guidedSocial.workshopTime")}</span>
+                                    <span className="inline-flex items-center gap-2"><Ticket className="h-4 w-4 text-orange-400" />{t("guidedSocial.workshopPrice")}</span>
+                                </div>
+                            </div>
+                        )}
 
                         <ul className="mb-8 grid gap-3 sm:grid-cols-3">
                             {guidedBenefits.map((item, i) => (

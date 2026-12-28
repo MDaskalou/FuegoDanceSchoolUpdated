@@ -1,6 +1,8 @@
 ﻿// src/app/api/chat/route.ts
 import { google } from '@ai-sdk/google';
 import { streamText, type CoreMessage } from 'ai';
+import faqData from '../../../../public/locales/sv/faqTranslation.json';
+import scheduleData from '../../../../public/locales/sv/scheduleTranslation.json';
 
 const RATE_LIMIT_MAX = 10;
 const RATE_LIMIT_WINDOW_MS = 60_000;
@@ -14,52 +16,37 @@ type RateLimitEntry = {
 
 const rateLimitStore = new Map<string, RateLimitEntry>();
 
-// Uppdaterad FAQ med dina nya standardvärden
-const faqData = {
-    "Allmänt": [
-        { "q": "Vad är Bachata Sensual?", "a": "Bachata Sensual är en modern och uttrycksfull stil av bachata som skapades i Spanien. Den kännetecknas av mjuka, flytande rörelser som kroppsvågor och isoleringar." },
-        { "q": "Jag har aldrig dansat förut – passar era kurser för mig?", "a": "Absolut! Våra nybörjarkurser är utformade för dig som aldrig har tagit ett danssteg tidigare." },
-        { "q": "Erbjuder ni privatlektioner?", "a": "Ja! Du kan boka privatlektioner. Gå till fliken 'Instruktörer' för att läsa mer och kontakta den instruktör du är intresserad av." }
-    ],
-    "Praktiskt": [
-        { "q": "Behöver jag komma med partner?", "a": "Nej! Du kan komma själv. Vi roterar partners så att alla får dansa med alla." },
-        { "q": "Vad ska jag ha på mig?", "a": "Bekväma kläder du kan röra dig fritt i. Sneakers eller dansskor med glid fungerar bra." }
-    ],
-    "Kurser och tider": [
-        { "q": "Hur lång är varje kurs?", "a": "Just nu kör vi en workshop vecka 49 och 50. Varje nivå är 2 veckor, måndag till torsdag kl 18:30–20:30." },
-        { "q": "Har ni drop-in?", "a": "Inte på våra kurser, där anmäler du dig till hela perioden. Sunday Social Dance på söndagar kl. 15–18 köps som ett eget tillfälle för 80 kr, och medlemmar får 50 % rabatt." }
-    ],
-    "Priser och rabatter": [
-        { "q": "Vad kostar kurserna?", "a": "Workshopen vecka 49 och 50 kostar 500 kr för 2 veckor. Par betalar 900 kr. Studenter får 10% rabatt." },
-        { "q": "Har ni presentkort?", "a": "Ja. Presentkort är ett tillgodohavande du väljer själv. Välj 1 000, 2 000 eller 3 000 kr, eller ange ett eget belopp. Läs mer på https://www.fuegodanceschool.se/sv/gift-card/ och köp via https://app.coursely.se/checkout/FuegoDance/giftCards" },
-        { "q": "Erbjuder ni rabatter?", "a": "Ja! Studentrabatt 10%. Par betalar 900 kr för 2 veckor istället för 500 kr per person. Rabatter kan ej kombineras." },
-        { "q": "Hur får jag halvkursrabatt?", "a": "Halvkursrabatten gäller inte workshopen vecka 49 och 50. Den har fast pris: 500 kr för 2 veckor, eller 900 kr för par." },
-        {"q": "Hur fungerar parrabatten?", "a": "Par betalar 900 kr för 2 veckor, istället för 500 kr per person." }
-    ],
-    "Anmälan": [
-        { "q": "Hur anmäler jag mig?", "a": "Du kan anmäla dig via vår 'Kurs'-sida (klicka på 'Boka nu') eller via sidan 'Våra Kurser'." }
-    ]
+// Use the same FAQ and course schedule as the Swedish website.
+const faqString = JSON.stringify(faqData.categories, null, 2);
+const dayNames: Record<string, string> = {
+    dayMonday: scheduleData.dayMonday,
+    dayTuesday: scheduleData.dayTuesday,
+    dayWednesday: scheduleData.dayWednesday,
+    dayThursday: scheduleData.dayThursday,
+    daySunday: scheduleData.daySunday,
 };
+const scheduleString = scheduleData.courses.map((course) => {
+    const note = course.noteKey ? scheduleData[course.noteKey as keyof typeof scheduleData] : "";
+    return [dayNames[course.dayKey], course.time, course.name, course.instructors, note]
+        .filter(Boolean).join(" | ");
+}).join("\n");
 
-const faqString = JSON.stringify(faqData, null, 2);
-
-const systemPrompt = `Du är en hjälpsam och entusiastisk assistent för Fuego Dance School. 
+const systemPrompt = `Du är en hjälpsam och entusiastisk assistent för Fuego Dance School.
 Svara kortfattat och trevligt på svenska.
 
-VIKTIG INFORMATION OM KURSER:
-- Just nu kör vi en workshop vecka 49 och 50.
-- Varje nivå är 2 veckor, måndag till torsdag kl 18:30–20:30.
-- Pris: 500 kr för 2 veckor. Par: 900 kr. Studentrabatt: 10%.
-- Presentkort är ett tillgodohavande man väljer själv: 1 000, 2 000 eller 3 000 kr, eller ett eget belopp. Info: https://www.fuegodanceschool.se/sv/gift-card/ Köp: https://app.coursely.se/checkout/FuegoDance/giftCards
-- Inte på våra kurser, där anmäler du dig till hela perioden. Sunday Social Dance på söndagar kl. 15–18 köps som ett eget tillfälle för 80 kr, och medlemmar får 50 % rabatt.
-- Be användaren kolla schemat för dagar och nivåer.
+VIKTIG INFORMATION OM VÅRTERMINEN:
+- ${scheduleData.schedulePreamble}
+- ${scheduleData.openHouseInfo}
+- Kursschema:
+${scheduleString}
+- Presentkort finns på https://www.fuegodanceschool.se/sv/gift-card/ och kan köpas via https://app.coursely.se/checkout/FuegoDance/giftCards.
 
 ANVÄND DENNA FAQ FÖR SVAR:
 ${faqString}
 
 INSTRUKTIONER:
-- Om användaren frågar om kurslängd, nämn workshopen vecka 49 och 50: 2 veckor, kl 18:30–20:30.
-- Om information saknas, be dem kontakta info@fuegodanceschool.se.`;
+- Level 5 kräver videoansökan och har separat pris. Ingen par- eller mängdrabatt gäller Level 5; studentrabatt gäller.
+- Om information saknas, be användaren kontakta info@fuegodanceschool.se.`;
 
 function jsonError(message: string, status: number) {
     return new Response(JSON.stringify({ error: message }), {

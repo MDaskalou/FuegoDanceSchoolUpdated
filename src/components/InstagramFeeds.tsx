@@ -39,7 +39,7 @@ export default async function InstagramFeed() {
     return (
         <section className="bg-[#1C1C1C] py-16 overflow-hidden">
             <div className="container mx-auto px-4 mb-10">
-                <div className="text-center">
+                <div data-fuego-reveal className="text-center">
                     <h2 className="text-3xl md:text-4xl font-bold text-[#E87321] mb-2">
                         Följ oss på Instagram
                     </h2>
@@ -53,14 +53,14 @@ export default async function InstagramFeed() {
                 </div>
             </div>
 
-            <div className="relative w-full">
-                <div className="flex w-max animate-scroll hover:[animation-play-state:paused]">
+            <div className="fuego-marquee relative w-full">
+                <div className="fuego-marquee-track flex w-max animate-scroll hover:[animation-play-state:paused]">
                     {duplicatedPosts.map((post, index) => {
                         const imageUrl = post.sizes?.medium?.mediaUrl || post.thumbnailUrl || post.mediaUrl;
                         if (!imageUrl) return null;
 
                         return (
-                            <div key={`${post.id}-${index}`} className="mx-4">
+                            <div key={`${post.id}-${index}`} data-fuego-marquee-copy={index >= posts.length ? "" : undefined} className="mx-4">
                                 <Link
                                     href={post.permalink}
                                     target="_blank"

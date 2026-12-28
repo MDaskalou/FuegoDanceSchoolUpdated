@@ -68,14 +68,32 @@ export const BootcampFeature = () => {
     const isEnglish = (i18n.language || "sv").startsWith("en");
     const lang = isEnglish ? "en" : "sv";
     const [selectedIndex, setSelectedIndex] = useState(0);
+    const [holidayEnded, setHolidayEnded] = useState(false);
+    const promos = holidayEnded ? PROMOS.filter((promo) => promo.id !== "monday-social") : PROMOS;
     const autoplay = React.useRef(
-        Autoplay({ delay: 7000, stopOnInteraction: true, stopOnMouseEnter: true })
+        Autoplay({
+            delay: 7000,
+            stopOnInteraction: true,
+            stopOnMouseEnter: true,
+            breakpoints: { "(prefers-reduced-motion: reduce)": { active: false } },
+        })
     );
 
     const [emblaRef, emblaApi] = useEmblaCarousel(
-        { loop: PROMOS.length > 1, align: "start" },
-        PROMOS.length > 1 ? [autoplay.current] : []
+        {
+            loop: promos.length > 1,
+            align: "start",
+            breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
+        },
+        promos.length > 1 ? [autoplay.current] : []
     );
+
+    useEffect(() => {
+        const update = () => setHolidayEnded(Date.now() >= Date.parse("2027-01-12T00:00:00+01:00"));
+        update();
+        const timer = window.setInterval(update, 60_000);
+        return () => window.clearInterval(timer);
+    }, []);
 
     const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
     const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
@@ -97,7 +115,7 @@ export const BootcampFeature = () => {
         };
     }, [emblaApi, onSelect]);
 
-    const active = PROMOS[selectedIndex] ?? PROMOS[0];
+    const active = promos[selectedIndex] ?? promos[0];
 
     return (
         <section className="relative w-full overflow-hidden bg-transparent py-14 sm:py-20">
@@ -106,7 +124,7 @@ export const BootcampFeature = () => {
                 className="pointer-events-none absolute -top-32 right-0 h-[360px] w-[360px] rounded-full bg-orange-500/10 blur-[100px]"
             />
 
-            <div className="container relative mx-auto max-w-5xl px-4">
+            <div data-fuego-reveal className="container relative mx-auto max-w-5xl px-4">
                 <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                         <span className="h-px w-8 bg-orange-500" />
@@ -115,7 +133,7 @@ export const BootcampFeature = () => {
                         </span>
                     </div>
 
-                    {PROMOS.length > 1 && (
+                    {promos.length > 1 && (
                         <div className="hidden items-center gap-2 sm:flex">
                             <button
                                 type="button"
@@ -139,7 +157,7 @@ export const BootcampFeature = () => {
 
                 <div className="overflow-hidden" ref={emblaRef}>
                     <div className="flex">
-                        {PROMOS.map((promo) => {
+                        {promos.map((promo) => {
                             const href = promo.href(lang);
                             const isExternal = Boolean(promo.external);
 
@@ -201,7 +219,7 @@ export const BootcampFeature = () => {
                     </div>
                 </div>
 
-                {PROMOS.length > 1 && (
+                {promos.length > 1 && (
                     <div className="mt-6 flex items-center justify-center gap-3">
                         <button
                             type="button"
@@ -213,7 +231,7 @@ export const BootcampFeature = () => {
                         </button>
 
                         <div className="flex justify-center gap-2">
-                            {PROMOS.map((promo, index) => (
+                            {promos.map((promo, index) => (
                                 <button
                                     key={promo.id}
                                     type="button"

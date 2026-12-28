@@ -1,10 +1,9 @@
 {
   "heroTitle": "Lär dig Bachata i Göteborg",
   "heroSubtitle": "En gemenskap, många minnen.",
-  "heroDescription": "Kurser för nybörjare, fortsättare och erfarna dansare.",
-  "heroChoiceHint": "Redo att boka? Välj kurser. Vill du testa först? Kom på öppet hus.",
-  "heroCtaButton": "SE VÅRA KURSER",
-  "heroCtaSecondary1": "Anmäl till öppet hus",
-  "exploreLabel": "Utforska",
-  "upcomingEventLabel": "Kommande event"
+  "heroOpenHouse": "Öppet hus · Vecka 3",
+  "heroDescription": "Vårtermin 2027 · Vecka 4–13",
+  "heroLevelDescription": "Från dina första danssteg till avancerad teknik.",
+  "heroCtaButton": "Se vårens kurser",
+  "heroCtaSecondary1": "Anmäl till öppet hus"
 }

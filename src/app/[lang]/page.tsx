@@ -10,6 +10,7 @@ import EventSection from "@/components/Event";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import PartnersSection from "@/components/PartnersSection";
 import InstagramFeed from "@/components/InstagramFeeds";
+import HomeMotion from "@/components/HomeMotion";
 
 export async function generateStaticParams() {
     return [
@@ -23,6 +24,7 @@ export default async function Home({ params }: { params: { lang: string } }) {
 
     return (
         <>
+            <HomeMotion />
             <Hero />
             <SocialProofStrip lang={lang} />
             <BootcampFeature />

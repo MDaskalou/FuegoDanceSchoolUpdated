@@ -1,15 +1,12 @@
 {
   "priceTitle": "Prices & Discounts",
   "priceHighlight": "First time is always free - come try it out!",
-  "cardCourseTitle": "Workshop",
-  "workshopTwoWeeks": "2 weeks",
-  "workshopCouple": "Couple",
+  "cardCourseTitle": "Courses · 10 weeks",
   "cardDiscountTitle": "Discounts",
   "cardDropInTitle": "Sunday Social Dance",
   "tagPopular": "MOST POPULAR",
   "discountStudent": "Student discount: 10%",
-  "discountCouple": "Couple: 900 SEK for 2 weeks",
-  "discountHalfOfSemester": "The every-other-week discount does not apply to the workshop",
+  "discountCouple": "Couple discount: 15% (excludes Level 5)",
   "ctaBookNow": "Book now",
   "epassiPartner": "Epassi at checkout",
   "epassiDescription": "Use your wellness benefit seamlessly – pay directly in our booking system.",
@@ -17,24 +14,78 @@
   "giftCardLead": "A balance you choose yourself.",
   "giftCardCustom": "Your own amount",
   "giftCardCta": "Buy gift card",
-  "giftCardAmounts": ["1,000 SEK", "2,000 SEK", "3,000 SEK"],
+  "giftCardAmounts": [
+    "1,000 SEK",
+    "2,000 SEK",
+    "3,000 SEK"
+  ],
   "bonusIncluded": "Sunday Social Dance included free",
-  "memberDropInDiscount": "50% discount for all members",
+  "memberDropInDiscount": "50% off Social Dance for members",
   "savingPrefix": "save",
   "dropInCta": "Buy drop-in",
   "courseLabelSingular": "course",
   "courseLabelPlural": "courses",
-  "dropInNote": "Sunday Social Dance costs 80 SEK. Members get 50% off.",
+  "dropInNote": "Sundays: Party Workshop 16:00–17:00, Social Dance 17:00–20:00. Members get 50% off Social Dance.",
   "socialDanceLabel": "Social dance",
-  "dropInStandard": "Drop-in",
+  "dropInStandard": "Social Dance",
   "discounts": [
-    "Student discount: 10%"
+    "300 SEK off each additional regular course",
+    "Student discount: 10%",
+    "Couple discount: 15% (excludes Level 5)",
+    "Student and couple discounts cannot be combined with each other."
   ],
   "courses": [
-    { "labelKey": "workshopTwoWeeks", "price": 500, "popular": false },
-    { "labelKey": "workshopCouple", "price": 900, "popular": false }
+    {
+      "count": 1,
+      "price": 1200,
+      "popular": false
+    },
+    {
+      "count": 2,
+      "price": 2100,
+      "popular": false,
+      "saving": 300
+    },
+    {
+      "count": 3,
+      "price": 3000,
+      "popular": false,
+      "saving": 600
+    },
+    {
+      "count": 4,
+      "price": 3900,
+      "popular": false,
+      "saving": 900
+    },
+    {
+      "count": 5,
+      "price": 4800,
+      "popular": false,
+      "saving": 1200
+    },
+    {
+      "labelKey": "level5Label",
+      "price": 2200,
+      "popular": false,
+      "noteKey": "level5Note"
+    }
   ],
   "dropInItems": [
-    { "labelKey": "dropInStandard", "price": 80, "isSocial": false }
-  ]
+    {
+      "labelKey": "partyWorkshopLabel",
+      "price": 120,
+      "isSocial": false
+    },
+    {
+      "labelKey": "dropInStandard",
+      "price": 80,
+      "isSocial": true
+    }
+  ],
+  "level5Label": "Level 5",
+  "level5Note": "Separate course price. Student discount applies, but not couple or multi-course discounts.",
+  "discountMultiCourse": "300 SEK off each additional regular course",
+  "discountCombination": "Student and couple discounts cannot be combined with each other.",
+  "partyWorkshopLabel": "Party Workshop (includes social dance)"
 }

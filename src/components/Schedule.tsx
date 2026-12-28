@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { getServerT } from "@/i18n";
 import scheduleBg from "../../public/img/Schedule/Scheduleimg.jpg";
-import ScheduleAvailability from "@/components/ScheduleAvailability";
 
 interface Course {
     dayKey: string;
@@ -28,8 +27,8 @@ const ScheduleItem = ({ time, name, instructors, note, isNew = false, isDropIn =
 }) => (
     <div className="
         bg-white/5 border-orange-500/30 p-4 rounded-xl text-center relative shadow-lg backdrop-blur-sm border
-        transition-all duration-300 transform
-        hover:scale-[1.02] hover:bg-orange-500/20 hover:border-orange-500/60 hover:shadow-orange-500/20
+        transition-colors duration-300
+        hover:bg-orange-500/15 hover:border-orange-500/60 hover:shadow-orange-500/20
     ">
         {isNew && (
             <span className="absolute -top-2 -right-2 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full z-20 shadow-md">
@@ -75,10 +74,9 @@ export default async function ScheduleSection({ lang }: ScheduleSectionProps) {
 
     const coursesRaw = t("courses", { returnObjects: true });
     const courses: Course[] = Array.isArray(coursesRaw) ? coursesRaw : [];
-    const dayKeys: string[] = ["dayMonday", "dayTuesday", "dayWednesday", "dayThursday"];
+    const dayKeys: string[] = ["dayMonday", "dayTuesday", "dayWednesday", "dayThursday", "daySunday"];
 
     return (
-        <ScheduleAvailability lang={lang}>
         <section
             id="schedule"
             className="relative py-16 sm:py-24 bg-[#1a1a1a] text-white"
@@ -100,20 +98,20 @@ export default async function ScheduleSection({ lang }: ScheduleSectionProps) {
                     {t("schedulePreamble")}
                 </p>
 
-                <h2 className="text-5xl sm:text-6xl font-bold mb-8 font-serif text-white drop-shadow-lg">
+                <h2 data-fuego-reveal className="text-5xl sm:text-6xl font-bold mb-8 font-serif text-white drop-shadow-lg">
                     {t("scheduleTitle")}
                 </h2>
 
-                <div className="mb-12 animate-pulse">
-                    <p className="text-xl sm:text-2xl font-extrabold text-orange-400 tracking-tight bg-orange-500/10 inline-block px-6 py-2 rounded-full border border-orange-500/30">
+                <div data-fuego-reveal className="mb-12">
+                    <Link href={`/${lang}/openhouse`} className="fuego-action text-xl sm:text-2xl font-extrabold text-orange-400 tracking-tight bg-orange-500/10 inline-block px-6 py-2 rounded-full border border-orange-500/30 hover:bg-orange-500/20">
                         {t("openHouseInfo")}
-                    </p>
+                    </Link>
                 </div>
 
-                <div className="mx-auto max-w-6xl">
-                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 md:gap-8 justify-center">
+                <div className="mx-auto max-w-7xl">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-4 xl:gap-6">
                         {dayKeys.map((dayKey) => (
-                            <div key={dayKey} className="md:col-span-1 space-y-4">
+                            <div key={dayKey} data-fuego-reveal className="fuego-reveal-peer min-w-0 space-y-4">
                                 <h3 className="text-xl sm:text-2xl font-bold text-orange-500 mb-6 pb-2 border-b-2 border-orange-500/30">
                                     {t(dayKey)}
                                 </h3>
@@ -159,6 +157,5 @@ export default async function ScheduleSection({ lang }: ScheduleSectionProps) {
                 </div>
             </div>
         </section>
-        </ScheduleAvailability>
     );
 }

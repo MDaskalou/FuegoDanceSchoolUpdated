@@ -9,6 +9,7 @@ interface Course {
     popular: boolean;
     saving?: number;
     labelKey?: string;
+    noteKey?: string;
 }
 
 interface DropInItem {
@@ -28,14 +29,14 @@ interface PriceCardProps {
 }
 
 const PriceCard: React.FC<PriceCardProps> = ({ title, icon, accentTop = false, children }) => (
-    <div className="w-full">
+    <div data-fuego-reveal className="fuego-reveal-peer w-full">
         <div className={`
             h-full p-8 rounded-3xl bg-[#262626] shadow-2xl flex flex-col
             border border-white/5
             transition-all duration-300
             hover:border-orange-500/30
             hover:shadow-[0_8px_40px_rgba(249,115,22,0.08)]
-            hover:-translate-y-1
+            motion-safe:hover:-translate-y-1
             ${accentTop ? "border-t-2 border-t-orange-500" : ""}
         `}>
             <h3 className="text-xl font-bold mb-8 text-white flex items-center justify-center gap-2.5">
@@ -58,6 +59,8 @@ interface PriceRowProps {
     saving?: number;
     savingPrefix?: string;
     bonusText?: string;
+    note?: string;
+    formatPrice?: (value: number) => string;
 }
 
 const PriceRow: React.FC<PriceRowProps> = ({
@@ -71,32 +74,34 @@ const PriceRow: React.FC<PriceRowProps> = ({
     saving,
     savingPrefix = "du sparar",
     bonusText,
+    note,
+    formatPrice = (value) => `${value} kr`,
 }) => (
     <li className={`
         flex flex-col py-3 px-4 rounded-xl
-        transition-all duration-300 hover:scale-[1.01]
+        transition-colors duration-300
         ${highlighted ? "bg-orange-500/10 border border-orange-500/40 hover:bg-orange-500/15" : ""}
         ${dashed ? "border border-dashed border-white/10 hover:border-white/20" : ""}
         ${!highlighted && !dashed ? "border-b border-white/8 hover:bg-white/5" : ""}
     `}>
-        <div className="flex justify-between items-center w-full">
-            <span className={`text-base font-medium ${muted ? "text-gray-500" : "text-gray-200"}`}>
+        <div className="flex justify-between items-center gap-3 w-full">
+            <span className={`min-w-0 text-base font-medium ${muted ? "text-gray-500" : "text-gray-200"}`}>
                 {label}
             </span>
-            <div className="flex flex-col items-end">
+            <div className="flex shrink-0 flex-col items-end">
                 <div className="flex items-center gap-3">
                     {popular && popularLabel && (
-                        <span className="bg-red-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow animate-pulse">
+                        <span className="bg-red-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow">
                             {popularLabel}
                         </span>
                     )}
-                    <span className={`text-xl font-bold ${muted ? "text-gray-500" : "text-white"}`}>
+                    <span className={`whitespace-nowrap text-xl font-bold ${muted ? "text-gray-500" : "text-white"}`}>
                         {price}
                     </span>
                 </div>
                 {saving && saving > 0 && (
                     <span className="text-[11px] text-green-400 font-semibold mt-0.5">
-                        {savingPrefix} {saving} kr
+                        {savingPrefix} {formatPrice(saving)}
                     </span>
                 )}
             </div>
@@ -107,6 +112,9 @@ const PriceRow: React.FC<PriceRowProps> = ({
                 <Gift className="w-3 h-3" />
                 {bonusText}
             </div>
+        )}
+        {note && (
+            <p className="mt-2 text-left text-xs leading-relaxed text-gray-400">{note}</p>
         )}
     </li>
 );
@@ -133,7 +141,9 @@ export default async function PriceSection({ lang }: PriceSectionProps) {
         : [];
     const discounts: string[] = Array.isArray(discountsRaw)
         ? discountsRaw
-        : [t("discountStudent"), t("discountCouple"), t("discountHalfOfSemester")];
+        : [t("discountMultiCourse"), t("discountStudent"), t("discountCouple"), t("discountCombination")];
+
+    const formatPrice = (value: number) => `${new Intl.NumberFormat(lang === "en" ? "en-GB" : "sv-SE").format(value)} ${lang === "en" ? "SEK" : "kr"}`;
 
     const getCourseLabel = (course: Course) => {
         if (course.labelKey) return t(course.labelKey);
@@ -156,9 +166,9 @@ export default async function PriceSection({ lang }: PriceSectionProps) {
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(249,115,22,0.03)_0%,_transparent_65%)]" />
 
             <div className="container mx-auto max-w-6xl px-4 text-center relative z-10">
-                <div className="mb-14">
+                <div data-fuego-reveal className="mb-14">
                     <p className="text-xs font-bold tracking-[0.3em] uppercase text-orange-500/60 mb-3">
-                        - Priser -
+                        {lang === "en" ? "- Prices -" : "- Priser -"}
                     </p>
                     <h2 className="text-4xl sm:text-5xl font-serif font-bold text-white">
                         {t("priceTitle")}
@@ -166,7 +176,7 @@ export default async function PriceSection({ lang }: PriceSectionProps) {
                     <div className="mt-4 mx-auto w-16 h-0.5 bg-gradient-to-r from-transparent via-orange-500 to-transparent" />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch mb-8">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mb-8">
                     <PriceCard
                         title={t("cardCourseTitle")}
                         icon={<Sparkles className="w-5 h-5" />}
@@ -177,12 +187,14 @@ export default async function PriceSection({ lang }: PriceSectionProps) {
                                 <PriceRow
                                     key={index}
                                     label={getCourseLabel(course)}
-                                    price={`${course.price} kr`}
+                                    price={formatPrice(course.price)}
                                     highlighted={course.popular}
                                     popular={course.popular}
                                     popularLabel={t("tagPopular")}
                                     saving={course.saving}
                                     savingPrefix={t("savingPrefix")}
+                                    formatPrice={formatPrice}
+                                    note={course.noteKey ? t(course.noteKey) : undefined}
                                     bonusText={(course.count ?? 0) >= 3 ? t("bonusIncluded") : undefined}
                                 />
                             ))}
@@ -213,12 +225,13 @@ export default async function PriceSection({ lang }: PriceSectionProps) {
                                 <PriceRow
                                     key={index}
                                     label={getDropInLabel(item)}
-                                    price={`${item.price} kr`}
+                                    price={formatPrice(item.price)}
                                     highlighted={item.highlighted}
                                     dashed={item.isSocial}
                                     muted={false}
                                     saving={item.saving}
                                     savingPrefix={t("savingPrefix")}
+                                    formatPrice={formatPrice}
                                 />
                             ))}
                         </ul>
