@@ -1,7 +1,7 @@
 {
-  "schedulePreamble": "Week 49 & 50",
-  "scheduleTitle": "2-week workshop",
-  "openHouseInfo": "MONDAY–THURSDAY · 18:30–20:30",
+  "schedulePreamble": "Spring term 2027 · Weeks 4–13 · 10 weeks",
+  "scheduleTitle": "Course schedule",
+  "openHouseInfo": "OPEN HOUSE – WEEK 3",
   "scheduleImageAlt": "Background image of dancing couples at Fuego Dance School",
   "dayMonday": "Monday",
   "dayTuesday": "Tuesday",
@@ -12,15 +12,110 @@
   "scheduleFooter1": "Join our bachata family",
   "scheduleFooter2": "Train with focus. Dance with freedom.",
   "scheduleCta": "Register Now",
-  "noteWorkshopPrice": "120kr incl. social",
-  "noteSocialPrice": "80kr",
+  "noteWorkshopPrice": "120 SEK including social dance",
+  "noteSocialPrice": "80 SEK",
   "noteDropIn": "Drop-in available",
   "noteGuidedSocialPrise": "80kr",
-  "noteLevel5Max": "Maximum 8 couples",
   "courses": [
-    { "dayKey": "dayMonday", "time": "18:30 - 20:30", "name": "Level 4", "instructors": "Mikael & Josefine", "isNew": false, "isDropIn": false },
-    { "dayKey": "dayTuesday", "time": "18:30 - 20:30", "name": "Level 2", "instructors": "Mikael & Ines", "isNew": false, "isDropIn": false },
-    { "dayKey": "dayWednesday", "time": "18:30 - 20:30", "name": "Level 3", "instructors": "Andris & Emma", "isNew": false, "isDropIn": false },
-    { "dayKey": "dayThursday", "time": "18:30 - 20:30", "name": "Level 5", "instructors": "Mikael & Irina", "isNew": false, "isDropIn": false }
-  ]
+    {
+      "dayKey": "dayMonday",
+      "time": "18:00–19:00",
+      "name": "Level 4 Technique",
+      "instructors": "Mikael & Johanna",
+      "isNew": false,
+      "isDropIn": false
+    },
+    {
+      "dayKey": "dayMonday",
+      "time": "19:05–20:05",
+      "name": "Level 4",
+      "instructors": "Mikael & Johanna",
+      "isNew": false,
+      "isDropIn": false
+    },
+    {
+      "dayKey": "dayMonday",
+      "time": "20:10–21:10",
+      "name": "Foundation Couple",
+      "instructors": "Mikael & Johanna",
+      "isNew": false,
+      "isDropIn": false
+    },
+    {
+      "dayKey": "dayTuesday",
+      "time": "18:00–19:00",
+      "name": "Level 2",
+      "instructors": "Mikael & Ines",
+      "isNew": false,
+      "isDropIn": false
+    },
+    {
+      "dayKey": "dayTuesday",
+      "time": "19:05–20:05",
+      "name": "Foundation Solo",
+      "instructors": "Mikael",
+      "isNew": false,
+      "isDropIn": false
+    },
+    {
+      "dayKey": "dayTuesday",
+      "time": "20:10–21:10",
+      "name": "Footwork",
+      "instructors": "Mikael",
+      "isNew": false,
+      "isDropIn": false
+    },
+    {
+      "dayKey": "dayWednesday",
+      "time": "18:00–19:00",
+      "name": "Level 3 Technique",
+      "instructors": "Andris & Lisa",
+      "isNew": false,
+      "isDropIn": false
+    },
+    {
+      "dayKey": "dayWednesday",
+      "time": "19:05–20:05",
+      "name": "Level 3",
+      "instructors": "Andris & Lisa",
+      "isNew": false,
+      "isDropIn": false
+    },
+    {
+      "dayKey": "dayThursday",
+      "time": "18:00–19:00",
+      "name": "Level 1",
+      "instructors": "Feras & Sasha",
+      "isNew": false,
+      "isDropIn": false
+    },
+    {
+      "dayKey": "dayThursday",
+      "time": "19:05–21:05",
+      "name": "Level 5",
+      "instructors": "Mikael & Irina",
+      "noteKey": "noteLevel5Application",
+      "isNew": false,
+      "isDropIn": false
+    },
+    {
+      "dayKey": "daySunday",
+      "time": "16:00–17:00",
+      "name": "Party Workshop",
+      "instructors": "",
+      "noteKey": "noteWorkshopPrice",
+      "isNew": false,
+      "isDropIn": true
+    },
+    {
+      "dayKey": "daySunday",
+      "time": "17:00–20:00",
+      "name": "Social Dance",
+      "instructors": "",
+      "noteKey": "noteSocialPrice",
+      "isNew": false,
+      "isDropIn": true
+    }
+  ],
+  "noteLevel5Application": "Closed group. Video application required."
 }

@@ -41,7 +41,7 @@ export default async function PartnersSection({ lang }: PartnersSectionProps) {
                 <p className="text-sm font-bold uppercase tracking-[0.18em] text-orange-400">
                     {t("eyebrow")}
                 </p>
-                <h2 className="mt-3 max-w-2xl text-3xl font-bold sm:text-4xl">
+                <h2 data-fuego-reveal className="mt-3 max-w-2xl text-3xl font-bold sm:text-4xl">
                     {t("title")}
                 </h2>
                 <p className="mt-3 max-w-xl text-base text-gray-400 sm:text-lg">

@@ -33,12 +33,12 @@ export default async function Event({
             className="py-20 sm:py-32 bg-transparent text-white scroll-mt-24"
         >
             <div className="container mx-auto max-w-7xl px-4 text-center">
-                <h2 className="text-4xl sm:text-5xl font-bold text-orange-500 mb-12">
+                <h2 data-fuego-reveal className="text-4xl sm:text-5xl font-bold text-orange-500 mb-12">
                     {t("eventsTitle")}
                 </h2>
 
                 {upcomingEvents.length > 0 ? (
-                    <div className="mb-16">
+                    <div data-fuego-reveal className="mb-16">
                         <EventCarousel events={upcomingEvents} ctaLabel={ctaLabel} />
                     </div>
                 ) : (

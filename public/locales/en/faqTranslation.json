@@ -44,15 +44,19 @@
       "questions": [
         {
           "q": "How long is each course?",
-          "a": "Right now we are running a workshop in weeks 49 and 50. Each level is 2 weeks, Monday to Thursday at 18:30–20:30."
+          "a": "The spring term 2027 runs for 10 weeks, weeks 4–13. Open house is in week 3."
         },
         {
           "q": "Do you offer drop-in classes?",
-          "a": "Not for our courses, where you sign up for the full period. Sunday Social Dance on Sundays 15:00–18:00 is bought as a single session for 80 SEK, and members get 50% off."
+          "a": "You register for the full term for our courses. On Sundays, we have Party Workshop 16:00–17:00 (120 SEK including social dance) and Social Dance 17:00–20:00 (80 SEK). Members get 50% off Social Dance, and Social Dance is included when buying at least 3 courses."
         },
         {
           "q": "Can I make up a missed lesson?",
           "a": "Yes, if there is space in another group at the same level, you can jump in there for that week. Contact us and we will help you."
+        },
+        {
+          "q": "How do I apply for Level 5?",
+          "a": "Level 5 is a closed group. A video application is required to participate. Contact us for application information."
         }
       ]
     },
@@ -61,7 +65,7 @@
       "questions": [
         {
           "q": "How much do the courses cost?",
-          "a": "The workshop in weeks 49 and 50 costs 500 SEK for 2 weeks. Couples pay 900 SEK. Students get a 10% discount."
+          "a": "One regular course costs 1,200 SEK. Each additional regular course costs 900 SEK, so two courses cost 2,100 SEK, three 3,000 SEK, four 3,900 SEK and five 4,800 SEK. Level 5 costs 2,200 SEK separately and is excluded from the multi-course discount. The 10% student discount also applies to Level 5."
         },
         {
           "q": "Do you sell gift cards?",
@@ -69,19 +73,19 @@
         },
         {
           "q": "I am a student – do I get a discount?",
-          "a": "Yes! We offer a 10% discount for students upon presentation of a valid student ID."
+          "a": "Yes! We offer a 10% discount for students, including Level 5, upon presentation of a valid student ID."
         },
         {
           "q": "Do you have a couple discount?",
-          "a": "Yes. Couples pay 900 SEK for 2 weeks, instead of 500 SEK per person."
+          "a": "Yes, you get a 15% discount when registering as a couple for regular courses. The couple discount does not apply to Level 5."
         },
         {
           "q": "I can only attend every other week – do I get a discount?",
-          "a": "The every-other-week discount does not apply to the workshop in weeks 49 and 50. It is 2 weeks at a fixed price: 500 SEK, or 900 SEK for a couple."
+          "a": "Contact us if you can attend only every other week, and we will help you with the available options."
         },
         {
           "q": "Can discounts be combined?",
-          "a": "No, discounts cannot unfortunately be combined. You choose the discount that suits you best."
+          "a": "Student and couple discounts cannot be combined with each other. Multi-course pricing applies to regular courses."
         }
       ]
     },
@@ -94,7 +98,7 @@
         },
         {
           "q": "How do I sign up for the open house?",
-          "a": "You sign up via the 'Sign up for Open House' button found at the top of the homepage. IMPORTANT: Registration does not guarantee a spot, it is 'first come, first served'."
+          "a": "Open house is in week 3. Register via the “Register for open house” button on the homepage. IMPORTANT: Registration does not guarantee a place; it is first come, first served."
         },
         {
           "q": "Can I sign up for multiple courses?",

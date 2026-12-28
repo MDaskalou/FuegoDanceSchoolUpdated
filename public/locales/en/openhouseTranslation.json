@@ -1,6 +1,6 @@
 {
-  "formTitle": "Register for open house",
-  "formDescription": "Unsure about your level or whether bachata is for you? Come try our classes, meet us, and feel the atmosphere before booking a course.",
+  "formTitle": "Register for open house – week 3",
+  "formDescription": "Open house is in week 3. Unsure about your level or whether bachata is for you? Try our classes before the spring term (weeks 4–13), meet us and feel the atmosphere before booking a course.",
   "nameLabel": "Name",
   "namePlaceholder": "Your full name",
   "emailLabel": "Email",
@@ -15,7 +15,6 @@
   "disclaimer1": "By submitting this form, you agree to the processing of your personal data.",
   "disclaimer2": "We only use your information to contact you regarding the courses.",
   "formSubmittedMessage": "Thank you for your registration!",
-
   "formSubmittedDescription": [
     "We will contact you with practical information before open house.",
     "You get to try our classes and feel which level suits you.",
@@ -23,7 +22,6 @@
     "You do not need previous bachata experience.",
     "Have questions? Add them in the message and we will help you."
   ],
-
   "requiredField": "Please fill in all required fields (*).",
   "nameError": "Enter your name.",
   "emailError": "Enter a valid email address.",
@@ -31,7 +29,6 @@
   "referralError": "Select how you found us.",
   "submitError": "The registration could not be sent. Please try again.",
   "rateLimitError": "Too many attempts right now. Wait a few minutes and try again.",
-
   "rolePlaceholder": "Select an option",
   "referralPlaceholder": "Select an option",
   "courseLabels": {
@@ -41,9 +38,8 @@
     "level-3-technique": "Level 3 Technique",
     "level-4": "Level 4",
     "level-4-technique": "Level 4 Technique",
-    "ramintas-styling": "Ramintas Styling",
-    "role-rotation": "Role Rotation",
-    "advanced-foundation": "Advanced Foundation",
+    "foundation-couple": "Foundation Couple",
+    "foundation-solo": "Foundation Solo",
     "footwork": "Footwork"
   },
   "roleLabels": {

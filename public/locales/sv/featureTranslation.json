@@ -2,21 +2,24 @@
   "title": "Våra Stående Events",
   "guidedSocial": {
     "title": "Sunday Social Dance",
-    "subtitle": "Enkel socialdans på söndagar – inga lektioner, inget krav. Bara kom och ha kul på golvet.",
+    "subtitle": "Starta söndagen med Party Workshop och fortsätt med socialdans. Kom solo eller med en partner.",
     "focus": "100% Bachata · Socialdans · Gemenskap",
     "when": "Varje söndag",
-    "time": "15:00 – 18:00",
+    "time": "17:00–20:00",
     "price": "80 kr",
-    "memberDiscount": "50% rabatt för alla medlemmar",
+    "memberDiscount": "50 % rabatt på Social Dance för medlemmar",
     "courseBonus": "Gratis vid köp av 3+ kurser",
     "timeLabel": "Tid",
     "priceLabel": "Pris",
     "cta": "Mer info & boka",
     "benefits": [
       "Avslappnad stämning – öppet för alla nivåer",
-      "100% Bachata hela eftermiddagen",
+      "100% Bachata",
       "Kom solo eller med partner och dansa för att ha roligt"
-    ]
+    ],
+    "workshopTitle": "Party Workshop",
+    "workshopTime": "16:00–17:00",
+    "workshopPrice": "120 kr inklusive socialdans"
   },
   "mondaySocial": {
     "title": "Monday Social",

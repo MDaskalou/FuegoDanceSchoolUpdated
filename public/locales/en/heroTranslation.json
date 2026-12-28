@@ -1,10 +1,9 @@
 {
   "heroTitle": "Learn Bachata in Gothenburg",
   "heroSubtitle": "One community, many memories.",
-  "heroDescription": "Courses for beginners, improvers, and experienced dancers.",
-  "heroChoiceHint": "Ready to book? Choose courses. Want to try first? Come to open house.",
-  "heroCtaButton": "VIEW OUR COURSES",
-  "heroCtaSecondary1": "Register for open house",
-  "exploreLabel": "Explore",
-  "upcomingEventLabel": "Upcoming event"
+  "heroOpenHouse": "Open house · Week 3",
+  "heroDescription": "Spring term 2027 · Weeks 4–13",
+  "heroLevelDescription": "From your first dance steps to advanced technique.",
+  "heroCtaButton": "View spring courses",
+  "heroCtaSecondary1": "Register for open house"
 }

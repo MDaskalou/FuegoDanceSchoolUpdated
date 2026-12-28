@@ -1,6 +1,7 @@
 ﻿import Image from "next/image";
 import { getServerT } from "@/i18n";
 import { FaQuoteLeft, FaStar, FaGoogle, FaExternalLinkAlt } from "react-icons/fa";
+import { formatReviewRating, REVIEW_PLATFORMS } from "@/lib/reviews";
 
 interface Testimonial {
     id: number;
@@ -17,9 +18,6 @@ interface TestimonialsSectionProps {
 export default async function TestimonialsSection({ lang }: TestimonialsSectionProps) {
     const t = await getServerT(lang, "testimonialsTranslation");
 
-    const GOOGLE_LINK = "https://www.google.com/maps/place/FuegoDanceSchool/";
-    const TRUSTPILOT_LINK = "https://se.trustpilot.com/review/fuegodanceschool.com";
-
     const tData = t("testimonials", { returnObjects: true });
     const items = Array.isArray(tData) ? (tData as Testimonial[]) : [];
     const duplicatedItems = items.length > 0 ? [...items, ...items] : [];
@@ -27,14 +25,14 @@ export default async function TestimonialsSection({ lang }: TestimonialsSectionP
     return (
         <section className="py-24 bg-[#1f1210] overflow-hidden">
             <div className="container mx-auto px-4 max-w-7xl">
-                <div className="text-center mb-20">
+                <div data-fuego-reveal className="text-center mb-20">
                     <h2 className="text-4xl md:text-5xl font-bold text-white mb-8">
                         {t("title", { defaultValue: "Vad våra elever säger" })}
                     </h2>
 
                     <div className="flex flex-col sm:flex-row justify-center gap-6 text-base font-bold text-white">
                         <a
-                            href={GOOGLE_LINK}
+                            href={REVIEW_PLATFORMS.google.href}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="
@@ -47,16 +45,16 @@ export default async function TestimonialsSection({ lang }: TestimonialsSectionP
                                 <FaGoogle className="text-black text-lg" />
                             </div>
                             <div className="flex flex-col items-start leading-none gap-1">
-                                <span className="text-xs text-gray-400 font-normal uppercase tracking-wider">Betyg på Google</span>
+                                <span className="text-xs text-gray-400 font-normal uppercase tracking-wider">{t("reviewGoogleLabel")}</span>
                                 <div className="flex items-center gap-2">
-                                    <span className="text-yellow-400 text-lg">{t("googleRating", { defaultValue: "⭐ 4.9" })}</span>
+                                    <span className="text-yellow-400 text-lg">{formatReviewRating(REVIEW_PLATFORMS.google.rating, lang)} / 5</span>
                                     <FaExternalLinkAlt className="text-gray-500 text-xs opacity-0 group-hover:opacity-100 transition-opacity" />
                                 </div>
                             </div>
                         </a>
 
                         <a
-                            href={TRUSTPILOT_LINK}
+                            href={REVIEW_PLATFORMS.trustpilot.href}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="
@@ -67,9 +65,9 @@ export default async function TestimonialsSection({ lang }: TestimonialsSectionP
                         >
                             <FaStar className="text-green-500 text-3xl" />
                             <div className="flex flex-col items-start leading-none gap-1">
-                                <span className="text-xs text-gray-400 font-normal uppercase tracking-wider">Betyg på Trustpilot</span>
+                                <span className="text-xs text-gray-400 font-normal uppercase tracking-wider">{t("reviewTrustpilotLabel")}</span>
                                 <div className="flex items-center gap-2">
-                                    <span className="text-white text-lg">{t("trustpilotRating", { defaultValue: "4.5 / 5" })}</span>
+                                    <span className="text-white text-lg">{formatReviewRating(REVIEW_PLATFORMS.trustpilot.rating, lang)} / 5</span>
                                     <FaExternalLinkAlt className="text-gray-500 text-xs opacity-0 group-hover:opacity-100 transition-opacity" />
                                 </div>
                             </div>
@@ -78,10 +76,10 @@ export default async function TestimonialsSection({ lang }: TestimonialsSectionP
                 </div>
 
                 {duplicatedItems.length > 0 && (
-                    <div className="relative w-full">
-                        <div className="flex w-max animate-scroll hover:[animation-play-state:paused]">
+                    <div className="fuego-marquee relative w-full">
+                        <div className="fuego-marquee-track flex w-max animate-scroll hover:[animation-play-state:paused]">
                             {duplicatedItems.map((item, index) => (
-                                <div key={`${item.id}-${index}`} className="mx-6 h-full">
+                                <div key={`${item.id}-${index}`} data-fuego-marquee-copy={index >= items.length ? "" : undefined} aria-hidden={index >= items.length ? true : undefined} className="mx-6 h-full">
                                     <div
                                         className="
                                             w-[90vw] md:w-[500px] bg-black p-10 rounded-[2rem] shadow-2xl

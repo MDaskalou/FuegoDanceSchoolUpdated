@@ -85,20 +85,20 @@ export default async function About({ lang }: AboutProps) {
             </div>
 
             <div className="container relative z-20 mx-auto max-w-5xl px-4">
-                <h2 className="mb-10 text-center text-4xl font-bold text-orange-500 drop-shadow-lg sm:text-5xl">
+                <h2 data-fuego-reveal className="mb-10 text-center text-4xl font-bold text-orange-500 drop-shadow-lg sm:text-5xl">
                     {t("aboutTitle")}
                 </h2>
 
-                <div className={`mx-auto mb-16 max-w-3xl border border-white/10 bg-[#262626]/90 ${cardBaseClasses}`}>
+                <div data-fuego-reveal className={`mx-auto mb-16 max-w-3xl border border-white/10 bg-[#262626]/90 ${cardBaseClasses}`}>
                     <p className="mb-6 text-lg leading-relaxed text-gray-200">{t("aboutText1")}</p>
                     <p className="mb-6 text-lg leading-relaxed text-gray-200">{t("aboutText2")}</p>
                     <p className="text-lg leading-relaxed text-gray-200">{t("aboutText3")}</p>
                 </div>
 
-                <h3 className="mb-8 text-center text-2xl font-bold drop-shadow-md sm:text-3xl">
+                <h3 data-fuego-reveal className="mb-8 text-center text-2xl font-bold drop-shadow-md sm:text-3xl">
                     {t("uniqueTitle")}
                 </h3>
-                <div className={`mx-auto mb-16 max-w-3xl border border-white/10 bg-[#262626]/90 ${cardBaseClasses}`}>
+                <div data-fuego-reveal className={`mx-auto mb-16 max-w-3xl border border-white/10 bg-[#262626]/90 ${cardBaseClasses}`}>
                     <ul className="space-y-6">
                         {uniquePoints.map((point, index) => (
                             <li key={index} className="flex items-start">
@@ -109,10 +109,10 @@ export default async function About({ lang }: AboutProps) {
                     </ul>
                 </div>
 
-                <h3 className="mb-8 text-center text-2xl font-bold drop-shadow-md sm:text-3xl">
+                <h3 data-fuego-reveal className="mb-8 text-center text-2xl font-bold drop-shadow-md sm:text-3xl">
                     {t("studentGoalTitle")}
                 </h3>
-                <div className={`mx-auto mb-16 max-w-3xl border border-white/10 bg-[#262626]/90 ${cardBaseClasses}`}>
+                <div data-fuego-reveal className={`mx-auto mb-16 max-w-3xl border border-white/10 bg-[#262626]/90 ${cardBaseClasses}`}>
                     <ul className="space-y-6">
                         {studentGoals.map((goal, index) => (
                             <li key={index} className="flex items-start">

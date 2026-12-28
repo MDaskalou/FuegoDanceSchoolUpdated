@@ -2,21 +2,24 @@
   "title": "Our Regular Events",
   "guidedSocial": {
     "title": "Sunday Social Dance",
-    "subtitle": "Simple social dancing on Sundays – no classes, no pressure. Just come and have fun on the floor.",
+    "subtitle": "Start Sunday with a Party Workshop and continue with social dancing. Come solo or with a partner.",
     "focus": "100% Bachata · Social dance · Community",
     "when": "Every Sunday",
-    "time": "15:00 – 18:00",
+    "time": "17:00–20:00",
     "price": "80 SEK",
-    "memberDiscount": "50% discount for all members",
+    "memberDiscount": "50% off Social Dance for members",
     "courseBonus": "Free when buying 3+ courses",
     "timeLabel": "Time",
     "priceLabel": "Price",
     "cta": "More info & book",
     "benefits": [
       "Relaxed vibe – open to all levels",
-      "100% Bachata all afternoon",
+      "100% Bachata",
       "Come solo or with a partner and dance for fun"
-    ]
+    ],
+    "workshopTitle": "Party Workshop",
+    "workshopTime": "16:00–17:00",
+    "workshopPrice": "120 SEK including social dance"
   },
   "mondaySocial": {
     "title": "Monday Social",

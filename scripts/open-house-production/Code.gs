@@ -31,6 +31,8 @@ var COURSE_KEYS = {
   "level-3-technique": true,
   "level-4": true,
   "level-4-technique": true,
+  "foundation-couple": true,
+  "foundation-solo": true,
   "ramintas-styling": true,
   "role-rotation": true,
   "advanced-foundation": true,

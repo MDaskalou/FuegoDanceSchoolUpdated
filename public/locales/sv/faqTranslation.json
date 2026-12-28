@@ -44,15 +44,19 @@
       "questions": [
         {
           "q": "Hur lång är varje kurs?",
-          "a": "Just nu kör vi en workshop vecka 49 och 50. Varje nivå är 2 veckor, måndag till torsdag kl 18:30–20:30."
+          "a": "Vårterminen 2027 pågår i 10 veckor, vecka 4–13. Öppet hus är vecka 3."
         },
         {
           "q": "Har ni drop-in?",
-          "a": "Inte på våra kurser, där anmäler du dig till hela perioden. Sunday Social Dance på söndagar kl. 15–18 köps som ett eget tillfälle för 80 kr, och medlemmar får 50 % rabatt."
+          "a": "Till terminskurserna anmäler du dig för hela perioden. På söndagar har vi Party Workshop 16:00–17:00 (120 kr inklusive socialdans) och Social Dance 17:00–20:00 (80 kr). Medlemmar får 50 % rabatt på Social Dance och vid köp av minst 3 kurser ingår Social Dance."
         },
         {
           "q": "Kan jag ta igen en missad lektion?",
           "a": "Ja, om det finns plats i en annan grupp på samma nivå kan du hoppa in där den veckan. Kontakta oss så hjälper vi dig."
+        },
+        {
+          "q": "Hur ansöker jag till Level 5?",
+          "a": "Level 5 är en sluten grupp. Videoansökan krävs för deltagande. Kontakta oss för information om ansökan."
         }
       ]
     },
@@ -61,7 +65,7 @@
       "questions": [
         {
           "q": "Vad kostar kurserna?",
-          "a": "Workshopen vecka 49 och 50 kostar 500 kr för 2 veckor. Par betalar 900 kr. Studenter får 10% rabatt."
+          "a": "En ordinarie kurs kostar 1 200 kr. Varje ytterligare ordinarie kurs kostar 900 kr, så två kurser kostar 2 100 kr, tre 3 000 kr, fyra 3 900 kr och fem 4 800 kr. Level 5 kostar separat 2 200 kr och ingår inte i mängdrabatten. Studentrabatt på 10 % gäller även Level 5."
         },
         {
           "q": "Har ni presentkort?",
@@ -69,19 +73,19 @@
         },
         {
           "q": "Jag är student – får jag rabatt?",
-          "a": "Ja! Vi erbjuder 10% rabatt för studenter. Ta med giltigt student-ID."
+          "a": "Ja! Vi erbjuder 10 % rabatt för studenter, även på Level 5. Ta med giltigt student-ID."
         },
         {
           "q": "Har ni parrabatt?",
-          "a": "Ja. Par betalar 900 kr för 2 veckor, istället för 500 kr per person."
+          "a": "Ja, ni får 15 % rabatt när ni anmäler er som par till ordinarie kurser. Parrabatten gäller inte Level 5."
         },
         {
           "q": "Jag kan bara komma varannan vecka – får jag rabatt?",
-          "a": "Halvkursrabatten gäller inte workshopen vecka 49 och 50. Den är 2 veckor med fast pris: 500 kr, eller 900 kr för par."
+          "a": "Kontakta oss om du bara kan delta varannan vecka, så hjälper vi dig med vilka alternativ som finns."
         },
         {
           "q": "Kan man kombinera rabatter?",
-          "a": "Nej, rabatter kan tyvärr inte kombineras. Du väljer den rabatt som passar dig bäst."
+          "a": "Student- och parrabatt kan inte kombineras med varandra. Mängdpriset gäller ordinarie kurser."
         }
       ]
     },
@@ -94,7 +98,7 @@
         },
         {
           "q": "Hur anmäler jag mig till öppet hus?",
-          "a": "Du anmäler dig via knappen 'Anmäl dig till Öppet Hus' högst upp på startsidan. VIKTIGT: En anmälan garanterar inte en plats, det är först till kvarn som gäller."
+          "a": "Öppet hus är vecka 3. Du anmäler dig via knappen ”Anmäl till öppet hus” på startsidan. VIKTIGT: En anmälan garanterar inte en plats, det är först till kvarn som gäller."
         },
         {
           "q": "Kan jag anmäla mig till flera kurser?",

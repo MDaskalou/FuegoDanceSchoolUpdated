@@ -5,9 +5,8 @@ export const COURSE_KEYS = [
     "level-3-technique",
     "level-4",
     "level-4-technique",
-    "ramintas-styling",
-    "role-rotation",
-    "advanced-foundation",
+    "foundation-couple",
+    "foundation-solo",
     "footwork",
 ];
 
@@ -21,7 +20,8 @@ const UUID_PATTERN =
     /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const COURSE_SET = new Set(COURSE_KEYS);
+// Accept choices from older clients during the term transition as well.
+const COURSE_SET = new Set([...COURSE_KEYS, "ramintas-styling", "role-rotation", "advanced-foundation"]);
 const ROLE_SET = new Set(ROLE_KEYS);
 const REFERRAL_SET = new Set(REFERRAL_KEYS);
 const LANGUAGE_SET = new Set(LANGUAGES);
@@ -78,7 +78,7 @@ export function validateRegistration(body) {
     if (!LANGUAGE_SET.has(body.language)) return { ok: false };
     if (!isUuid(body.registrationId)) return { ok: false };
     if (message.length > 2000) return { ok: false };
-    if (!Array.isArray(courses) || courses.length > COURSE_KEYS.length) return { ok: false };
+    if (!Array.isArray(courses) || courses.length > COURSE_SET.size) return { ok: false };
 
     const uniqueCourses = [];
     for (const course of courses) {

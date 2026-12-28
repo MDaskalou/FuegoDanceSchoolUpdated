@@ -130,7 +130,12 @@ const EventCarousel: React.FC<EventCarouselProps> = ({
     ctaLabel = "Läs mer & Boka",
 }) => {
     const autoplay = React.useRef(
-        Autoplay({ delay: 5000, stopOnInteraction: true })
+        Autoplay({
+            delay: 7000,
+            stopOnInteraction: true,
+            stopOnMouseEnter: true,
+            breakpoints: { "(prefers-reduced-motion: reduce)": { active: false } },
+        })
     );
 
     const [emblaRef, emblaApi] = useEmblaCarousel(
@@ -138,6 +143,7 @@ const EventCarousel: React.FC<EventCarouselProps> = ({
             loop: true,
             align: "start",
             slidesToScroll: 1,
+            breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
         },
         [autoplay.current]
     );
