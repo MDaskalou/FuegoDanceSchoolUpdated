@@ -1,7 +1,25 @@
-﻿{
+{
   "loadingMessage": "Loading courses...",
   "errorMessage": "Could not load courses. Please try again later.",
   "noCoursesMessage": "No courses available at the moment.",
   "widgetTitle": "Our Courses & Schedule",
-  "widgetDescription": "Book your spot in our upcoming courses. Choose the level that suits you best."
+  "widgetDescription": "Book your spot in our upcoming courses. Choose the level that suits you best.",
+  "fallbackMessage": "The course list could not be loaded. We are showing the regular booking view instead.",
+  "retry": "Try again",
+  "searchCourses": "Search courses",
+  "searchPlaceholder": "Course name, level or teacher",
+  "filterLevel": "Level",
+  "allLevels": "All levels",
+  "courseCount_one": "{{count}} course",
+  "courseCount_other": "{{count}} courses",
+  "noMatchingCourses": "No courses match your search.",
+  "clearFilters": "Clear filters",
+  "priceUnavailable": "Price unavailable",
+  "bookedPlaces": "Places booked",
+  "readMore": "Read more",
+  "readLess": "Show less",
+  "bookCourse": "Go to booking",
+  "joinWaitlist": "Go to waiting list",
+  "registrationClosed": "Registration is closed",
+  "bookingUnavailable": "Booking unavailable"
 }
