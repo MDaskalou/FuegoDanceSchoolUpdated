@@ -32,22 +32,22 @@ export default function InstructorsPageClient({ params }: InstructorsPageClientP
 
     // Förhindra hydration mismatch
     if (!isMounted) {
-        return <div className="py-20 bg-[#1a1a1a] min-h-screen"></div>;
+        return <div className="py-20 bg-fuego-surface-base min-h-screen"></div>;
     }
 
     return (
-        <section className="py-20 bg-[#1a1a1a] min-h-screen">
+        <section className="py-20 bg-fuego-surface-base min-h-screen">
             <div className="container mx-auto px-4">
 
                 {/* --- HUVUDINSTRUKTÖRER --- */}
-                <div className="text-center mb-12">
-                    <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+                <div className="text-center mb-7 sm:mb-12">
+                    <h2 className="fuego-title-page mb-4 text-white">
                         {t('instructorsTitle', { defaultValue: 'Möt våra huvudinstruktörer' })}
                     </h2>
                     <div className="w-24 h-1 bg-orange-500 mx-auto rounded-full"></div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8 mb-12 sm:mb-24">
                     {mainInstructors.map((instructor, index) => (
                         <InstructorCard
                             key={instructor.id}
@@ -59,8 +59,8 @@ export default function InstructorsPageClient({ params }: InstructorsPageClientP
 
 
                 {/* --- HJÄLPINSTRUKTÖRER --- */}
-                <div className="text-center mb-12">
-                    <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+                <div className="text-center mb-7 sm:mb-12">
+                    <h2 className="fuego-title-section mb-4 text-white">
                         {t('helperInstructorsTitle', { defaultValue: 'Våra hjälpinsruktörer & assistansdansare' })}
                     </h2>
                     <div className="w-24 h-1 bg-orange-500/50 mx-auto rounded-full"></div>

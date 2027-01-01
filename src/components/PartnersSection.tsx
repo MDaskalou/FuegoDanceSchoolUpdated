@@ -36,12 +36,12 @@ export default async function PartnersSection({ lang }: PartnersSectionProps) {
     if (partners.length === 0) return null;
 
     return (
-        <section id="samarbeten" className="scroll-mt-28 border-y border-white/10 bg-[#141414] px-4 py-16 text-white sm:py-20">
+        <section id="samarbeten" className="scroll-mt-28 border-y border-white/10 bg-fuego-surface-base px-4 py-12 text-white sm:py-20">
             <div className="mx-auto max-w-6xl">
                 <p className="text-sm font-bold uppercase tracking-[0.18em] text-orange-400">
                     {t("eyebrow")}
                 </p>
-                <h2 data-fuego-reveal className="mt-3 max-w-2xl text-3xl font-bold sm:text-4xl">
+                <h2 data-fuego-reveal className="fuego-title-section mt-3 max-w-2xl">
                     {t("title")}
                 </h2>
                 <p className="mt-3 max-w-xl text-base text-gray-400 sm:text-lg">

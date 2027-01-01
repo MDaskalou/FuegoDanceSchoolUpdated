@@ -10,11 +10,11 @@ export default function PrivacyPolicyClient() {
         <section className="min-h-screen bg-[#121212] px-4 py-20 text-gray-300">
             <div className="mx-auto max-w-3xl space-y-8">
                 <div className="mb-12 text-center">
-                    <h1 className="mb-4 text-3xl font-bold text-white sm:text-4xl">
+                    <h1 className="fuego-title-page mb-4 text-white">
                         {t("title")}
                     </h1>
                     <div className="mx-auto mb-4 h-1 w-20 rounded-full bg-orange-500" />
-                    <p className="text-sm text-gray-500">{t("lastUpdated")}</p>
+                    <p className="text-sm text-gray-400">{t("lastUpdated")}</p>
                 </div>
 
                 <div className="space-y-8 leading-relaxed">

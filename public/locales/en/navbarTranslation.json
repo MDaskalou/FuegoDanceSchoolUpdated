@@ -1,14 +1,22 @@
-﻿{
+{
   "nav": {
     "home": "Home",
     "courses": "Courses",
     "openHouse": "Open house",
     "schedule": "Schedule",
     "prices": "Prices",
+    "giftCard": "Gift cards",
     "events": "Events",
     "instructors": "Instructors",
     "values": "Our Values",
     "faq": "FAQ",
     "contact": "Contact"
-  }
+  },
+  "bookShort": "Book",
+  "bookCourse": "Book a course",
+  "mainNavigation": "Main navigation",
+  "mobileNavigation": "Mobile navigation",
+  "switchLanguage": "Switch to Swedish",
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu"
 }

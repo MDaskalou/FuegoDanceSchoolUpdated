@@ -46,7 +46,7 @@ const ValueCard = ({ item, index }: { item: ValueItem; index: number }) => {
                 <div className="w-28 h-28 bg-[#262626] rounded-full flex items-center justify-center mb-4 border-2 border-orange-500 shadow-xl transition-all duration-300 hover:scale-110 hover:shadow-orange-500/50">
                     <CardIcon className="w-14 h-14 text-orange-500" />
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-orange-500 text-center">{item.title}</h2>
+                <h2 className="fuego-title-subsection text-orange-500 text-center">{item.title}</h2>
             </div>
 
             {/* Innehåll */}
@@ -127,7 +127,7 @@ export default function ValuesPageClient({ params }: ValuesPageClientProps) {
         <div className="pt-24 pb-16 bg-transparent min-h-screen text-white">
             <div className="container mx-auto max-w-5xl px-4">
 
-                <h1 className="text-5xl sm:text-6xl font-bold text-center mb-20 pt-8 font-serif">
+                <h1 className="fuego-title-page text-center mb-20 pt-8">
                     {t('valuesPageTitle', { defaultValue: 'Våra Kärnvärden' })}
                 </h1>
 

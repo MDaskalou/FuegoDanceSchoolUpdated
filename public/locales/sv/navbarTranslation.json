@@ -1,10 +1,11 @@
-﻿{
+{
   "nav": {
     "home": "Hem",
     "courses": "Kurser",
     "openHouse": "Öppet hus",
     "schedule": "Schema",
     "prices": "Priser",
+    "giftCard": "Presentkort",
     "events": "Event",
     "instructors": "Instruktörer",
     "values": "Våra värderingar",
@@ -12,5 +13,10 @@
     "contact": "Kontakt"
   },
   "openMenu": "Öppna meny",
-  "closeMenu": "Stäng meny"
+  "closeMenu": "Stäng meny",
+  "bookShort": "Boka",
+  "bookCourse": "Boka kurs",
+  "mainNavigation": "Huvudmeny",
+  "mobileNavigation": "Mobilmeny",
+  "switchLanguage": "Byt till engelska"
 }

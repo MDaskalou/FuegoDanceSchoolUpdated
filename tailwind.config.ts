@@ -9,12 +9,35 @@ const config: Config = {
     theme: {
         extend: {
             colors: {
-                'fuego-orange': '#f26722',
-                'fuego-orange-darker': '#c2521c',
+                // Fuego's warm orange scale, shared by every orange utility.
+                orange: {
+                    50: '#fff7ed',
+                    100: '#ffedd9',
+                    200: '#ffd8b2',
+                    300: '#ffc28a',
+                    400: '#ffaa60',
+                    500: 'rgb(var(--fuego-orange-rgb) / <alpha-value>)',
+                    600: 'rgb(var(--fuego-orange-darker-rgb) / <alpha-value>)',
+                    700: '#d36b13',
+                    800: '#a94e12',
+                    900: '#78380f',
+                    950: '#45200c',
+                },
+                'fuego-surface': {
+                    base: 'var(--fuego-surface-base)',
+                    raised: 'var(--fuego-surface-raised)',
+                    warm: 'var(--fuego-surface-warm)',
+                    deep: 'var(--fuego-surface-deep)',
+                },
+                'fuego-orange': 'rgb(var(--fuego-orange-rgb) / <alpha-value>)',
+                'fuego-on-accent': '#181818',
+                'fuego-orange-darker': 'rgb(var(--fuego-orange-darker-rgb) / <alpha-value>)',
             },
             fontFamily: {
-                'playfair': ['Playfair Display', 'serif'],
-                'great-vibes': ['Great Vibes', 'cursive'],
+                sans: ['var(--font-lato)', 'Arial', 'sans-serif'],
+                serif: ['var(--font-playfair)', 'Georgia', 'serif'],
+                playfair: ['var(--font-playfair)', 'Georgia', 'serif'],
+                'great-vibes': ['var(--font-greatvibes)', 'cursive'],
             },
             keyframes: {
                 fadeSlideUp: {

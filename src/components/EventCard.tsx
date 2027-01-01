@@ -45,7 +45,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, animateClass = '' }) => {
             {/* Event Innehåll */}
             <div className="p-6">
 
-                <h3 className="text-2xl font-bold mb-2 text-orange-500">{event.title}</h3>
+                <h3 className="fuego-title-card mb-2 text-orange-500">{event.title}</h3>
 
                 <div className="flex flex-col text-sm text-gray-400 mb-4 space-y-1">
                     <span className="flex items-center">
@@ -75,8 +75,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, animateClass = '' }) => {
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
                     className="
-                        inline-flex items-center bg-orange-500 text-white font-bold px-4 py-2 rounded-full
-                        shadow-md hover:bg-orange-600 transition-colors duration-200
+                        fuego-button fuego-button-primary
                     "
                 >
                     {t("eventsCtaButton", { defaultValue: "Läs mer & Boka" })}

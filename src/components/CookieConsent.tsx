@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import Link from "next/link";
 
@@ -88,6 +88,8 @@ export default function CookieConsent() {
     const [isVisible, setIsVisible] = useState(false);
     const [showDetails, setShowDetails] = useState(false);
     const [preferences, setPreferences] = useState<CookiePreferences>(defaultPreferences);
+    const dialogRef = useRef<HTMLDivElement>(null);
+    const headingRef = useRef<HTMLHeadingElement>(null);
 
     const restoreConsent = useCallback(() => {
         const consent = localStorage.getItem(CONSENT_KEY);
@@ -126,6 +128,31 @@ export default function CookieConsent() {
         return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, handler);
     }, [openSettings]);
 
+    useEffect(() => {
+        if (!isVisible) return;
+        const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        const handleTab = (event: KeyboardEvent) => {
+            if (event.key !== "Tab" || !dialogRef.current) return;
+            const controls = Array.from(dialogRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), input:not([disabled])"))
+                .filter((element) => element.getClientRects().length > 0);
+            if (controls.length === 0) { event.preventDefault(); return; }
+            const index = controls.indexOf(document.activeElement as HTMLElement);
+            if (index === -1 || (event.shiftKey && index === 0) || (!event.shiftKey && index === controls.length - 1)) {
+                event.preventDefault();
+                controls[event.shiftKey ? controls.length - 1 : 0].focus();
+            }
+        };
+        document.addEventListener("keydown", handleTab);
+        return () => {
+            document.removeEventListener("keydown", handleTab);
+            if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+        };
+    }, [isVisible]);
+
+    useEffect(() => {
+        if (isVisible) headingRef.current?.focus({ preventScroll: true });
+    }, [isVisible, showDetails]);
+
     const togglePreference = (key: keyof CookiePreferences) => {
         setPreferences((prev) => ({ ...prev, [key]: !prev[key] }));
     };
@@ -163,10 +190,10 @@ export default function CookieConsent() {
         <>
             <div className="fixed inset-0 z-[9998] bg-black/80 backdrop-blur-sm" />
 
-            <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
-                <div className="relative w-full max-w-2xl rounded-3xl border border-orange-500/30 bg-[#262626] p-8 shadow-2xl sm:p-10">
-                    <div className="mb-6 text-center">
-                        <h2 className="mb-2 text-2xl font-bold text-white sm:text-3xl">
+            <div className="fixed inset-0 z-[9999] flex items-end justify-center p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:items-center sm:p-4">
+                <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="cookie-consent-heading" className="relative max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-2xl border border-orange-500/30 bg-[#262626] p-4 shadow-2xl sm:rounded-3xl sm:p-10">
+                    <div className="mb-4 text-center sm:mb-6">
+                        <h2 ref={headingRef} id="cookie-consent-heading" tabIndex={-1} className="mb-2 text-2xl font-bold text-white sm:text-3xl">
                             {showDetails ? t("customizeTitle") : t("consentTitle")}
                         </h2>
                         <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-orange-500" />
@@ -174,7 +201,7 @@ export default function CookieConsent() {
 
                     {!showDetails ? (
                         <>
-                            <div className="mb-8 space-y-4 text-sm leading-relaxed text-gray-300 sm:text-base">
+                            <div className="mb-5 space-y-3 text-sm leading-relaxed sm:mb-8 sm:space-y-4 text-gray-300 sm:text-base">
                                 <p>{t("consentDescription1")}</p>
                                 <p>{t("consentDescription2")}</p>
                                 <p className="mt-2 text-xs italic text-gray-400">
@@ -182,7 +209,7 @@ export default function CookieConsent() {
                                 </p>
                             </div>
 
-                            <div className="mb-8 text-center sm:text-left">
+                            <div className="mb-5 text-center sm:mb-8 sm:text-left">
                                 <Link
                                     href={`/${lang}/privacy-policy/`}
                                     className="text-sm text-orange-400 underline transition-colors hover:text-orange-300"
@@ -191,24 +218,24 @@ export default function CookieConsent() {
                                 </Link>
                             </div>
 
-                            <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
+                            <div className="flex flex-col gap-2 sm:flex-row sm:gap-4">
                                 <button
                                     onClick={handleAcceptNecessary}
-                                    className="flex-1 rounded-full border-2 border-gray-500 bg-transparent px-6 py-3 text-xs font-bold uppercase tracking-wider text-gray-300 transition-all hover:border-white hover:bg-white/5 hover:text-white sm:text-sm"
+                                    className="fuego-button fuego-button-secondary flex-1 text-sm"
                                 >
                                     {t("acceptNecessary")}
                                 </button>
 
                                 <button
                                     onClick={() => setShowDetails(true)}
-                                    className="flex-1 rounded-full border-2 border-orange-500 bg-transparent px-6 py-3 text-xs font-bold uppercase tracking-wider text-orange-500 transition-all hover:bg-orange-500 hover:text-white sm:text-sm"
+                                    className="fuego-button fuego-button-outline flex-1 text-sm"
                                 >
                                     {t("customize")}
                                 </button>
 
                                 <button
                                     onClick={handleAcceptAll}
-                                    className="flex-1 rounded-full border-2 border-orange-500 bg-orange-500 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-all hover:scale-[1.02] hover:bg-orange-600 sm:text-sm"
+                                    className="fuego-button fuego-button-primary flex-1 text-sm"
                                 >
                                     {t("acceptAll")}
                                 </button>
@@ -229,8 +256,9 @@ export default function CookieConsent() {
                                     <input
                                         type="checkbox"
                                         checked
+                                        aria-label={t("necessaryTitle")}
                                         disabled
-                                        className="h-5 w-5 cursor-not-allowed accent-gray-500"
+                                        className="h-5 w-5 shrink-0 cursor-not-allowed accent-gray-500"
                                     />
                                 </div>
 
@@ -249,8 +277,8 @@ export default function CookieConsent() {
                                     <input
                                         type="checkbox"
                                         checked={preferences.analytics}
-                                        onChange={() => togglePreference("analytics")}
-                                        className="h-5 w-5 cursor-pointer accent-orange-500"
+                                        onClick={(event) => event.stopPropagation()} onChange={() => togglePreference("analytics")} aria-label={t("analyticsTitle")}
+                                        className="h-5 w-5 shrink-0 cursor-pointer accent-orange-500"
                                     />
                                 </div>
 
@@ -269,8 +297,8 @@ export default function CookieConsent() {
                                     <input
                                         type="checkbox"
                                         checked={preferences.marketing}
-                                        onChange={() => togglePreference("marketing")}
-                                        className="h-5 w-5 cursor-pointer accent-orange-500"
+                                        onClick={(event) => event.stopPropagation()} onChange={() => togglePreference("marketing")} aria-label={t("marketingTitle")}
+                                        className="h-5 w-5 shrink-0 cursor-pointer accent-orange-500"
                                     />
                                 </div>
                             </div>
@@ -284,7 +312,7 @@ export default function CookieConsent() {
                                 </button>
                                 <button
                                     onClick={handleSaveCustom}
-                                    className="flex-1 rounded-full border-2 border-orange-500 bg-orange-500 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-all hover:scale-[1.02] hover:bg-orange-600 sm:text-sm"
+                                    className="fuego-button fuego-button-primary flex-1 text-sm"
                                 >
                                     {t("savePreferences")}
                                 </button>

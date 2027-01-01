@@ -64,7 +64,7 @@ export const ContactSection = () => {
         <section className="pt-24 pb-16 bg-transparent min-h-screen text-white">
             <div className="container mx-auto max-w-6xl px-4 text-center">
 
-                <h2 className="text-4xl sm:text-5xl font-bold mb-4 text-orange-500">
+                <h2 className="fuego-title-page mb-4 text-orange-500">
                     {t('contactTitle', { defaultValue: 'Kontakta Oss' })}
                 </h2>
 
@@ -145,10 +145,7 @@ export const ContactSection = () => {
                                     type="submit"
                                     disabled={isSubmitting}
                                     className={`
-                                        w-full font-bold py-3 px-4 rounded-lg focus:outline-none focus:shadow-outline transition duration-300
-                                        ${isSubmitting
-                                        ? 'bg-gray-600 cursor-not-allowed'
-                                        : 'bg-orange-500 hover:bg-orange-600 text-white'}
+                                        fuego-button fuego-button-primary w-full
                                     `}
                                 >
                                     {isSubmitting

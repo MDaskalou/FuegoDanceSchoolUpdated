@@ -40,12 +40,12 @@ const CourselyWidget: React.FC<CourselyWidgetProps> = ({
                 }
                 .container-iframe button,
                 .container-iframe .btn {
-                    background-color: #f97316 !important;
+                    background-color: var(--fuego-orange) !important;
                     border-radius: 9999px !important;
                     transition: all 0.3s ease !important;
                 }
                 .container-iframe button:hover {
-                    background-color: #ea580c !important;
+                    background-color: var(--fuego-orange-darker) !important;
                     transform: scale(1.02);
                 }
             `}</style>
@@ -53,7 +53,7 @@ const CourselyWidget: React.FC<CourselyWidgetProps> = ({
             <div className="container mx-auto max-w-6xl px-4">
                 {showHeader && (
                     <div className="text-center mb-12">
-                        <h2 className="text-4xl sm:text-5xl font-bold text-orange-500 mb-4 font-serif">
+                        <h2 className="fuego-title-page mb-4 text-orange-500">
                             {title ?? defaultTitle}
                         </h2>
                     </div>

@@ -1,5 +1,6 @@
 ﻿import Image from "next/image";
 import Link from "next/link";
+import MarqueeMotion from "@/components/MarqueeMotion";
 
 interface InstagramPost {
     id: string;
@@ -37,10 +38,10 @@ export default async function InstagramFeed() {
     const duplicatedPosts = [...posts, ...posts];
 
     return (
-        <section className="bg-[#1C1C1C] py-16 overflow-hidden">
-            <div className="container mx-auto px-4 mb-10">
-                <div data-fuego-reveal className="text-center">
-                    <h2 className="text-3xl md:text-4xl font-bold text-[#E87321] mb-2">
+        <section className="fuego-section-layered py-12 overflow-hidden sm:py-16">
+            <div className="container mx-auto px-4 mb-6 sm:mb-10">
+                <div className="text-center">
+                    <h2 className="fuego-title-section mb-2 text-orange-500">
                         Följ oss på Instagram
                     </h2>
                     <Link
@@ -53,18 +54,19 @@ export default async function InstagramFeed() {
                 </div>
             </div>
 
-            <div className="fuego-marquee relative w-full">
+            <MarqueeMotion className="fuego-marquee relative w-full">
                 <div className="fuego-marquee-track flex w-max animate-scroll hover:[animation-play-state:paused]">
                     {duplicatedPosts.map((post, index) => {
                         const imageUrl = post.sizes?.medium?.mediaUrl || post.thumbnailUrl || post.mediaUrl;
                         if (!imageUrl) return null;
 
                         return (
-                            <div key={`${post.id}-${index}`} data-fuego-marquee-copy={index >= posts.length ? "" : undefined} className="mx-4">
+                            <div key={`${post.id}-${index}`} data-fuego-marquee-copy={index >= posts.length ? "" : undefined} aria-hidden={index >= posts.length ? true : undefined} className="mx-1.5 sm:mx-4">
                                 <Link
                                     href={post.permalink}
+                                    tabIndex={index >= posts.length ? -1 : undefined}
                                     target="_blank"
-                                    className="block relative w-72 aspect-[4/5] overflow-hidden rounded-lg bg-gray-800 group"
+                                    className="block relative w-56 sm:w-72 aspect-[4/5] overflow-hidden rounded-lg bg-gray-800 group"
                                 >
                                     <Image
                                         src={imageUrl}
@@ -98,7 +100,7 @@ export default async function InstagramFeed() {
                         );
                     })}
                 </div>
-            </div>
+            </MarqueeMotion>
         </section>
     );
 }

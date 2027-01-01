@@ -118,10 +118,10 @@ export const BootcampFeature = () => {
     const active = promos[selectedIndex] ?? promos[0];
 
     return (
-        <section className="relative w-full overflow-hidden bg-transparent py-14 sm:py-20">
+        <section className="relative w-full overflow-hidden bg-fuego-surface-base py-10 sm:py-20">
             <div
                 aria-hidden
-                className="pointer-events-none absolute -top-32 right-0 h-[360px] w-[360px] rounded-full bg-orange-500/10 blur-[100px]"
+                className="pointer-events-none absolute -top-32 right-0 h-[360px] w-[360px] rounded-full bg-orange-500/5 blur-[100px]"
             />
 
             <div data-fuego-reveal className="container relative mx-auto max-w-5xl px-4">
@@ -139,7 +139,7 @@ export const BootcampFeature = () => {
                                 type="button"
                                 onClick={scrollPrev}
                                 aria-label={isEnglish ? "Previous promo" : "Föregående"}
-                                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#262626] text-white transition-all duration-200 hover:border-orange-500 hover:bg-orange-500"
+                                className="fuego-icon-button fuego-button-secondary bg-fuego-surface-raised"
                             >
                                 <FaChevronLeft className="h-3.5 w-3.5" />
                             </button>
@@ -147,7 +147,7 @@ export const BootcampFeature = () => {
                                 type="button"
                                 onClick={scrollNext}
                                 aria-label={isEnglish ? "Next promo" : "Nästa"}
-                                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#262626] text-white transition-all duration-200 hover:border-orange-500 hover:bg-orange-500"
+                                className="fuego-icon-button fuego-button-secondary bg-fuego-surface-raised"
                             >
                                 <FaChevronRight className="h-3.5 w-3.5" />
                             </button>
@@ -177,12 +177,12 @@ export const BootcampFeature = () => {
                                             />
                                         </div>
 
-                                        <div className="flex flex-col items-center gap-4 px-5 py-6 text-center sm:px-8 sm:py-8">
+                                        <div className="flex flex-col items-center gap-3 px-4 py-5 text-center sm:gap-4 sm:px-8 sm:py-8">
                                             <div>
-                                                <h2 className="font-serif text-2xl font-extrabold leading-tight text-white sm:text-3xl">
+                                                <h2 className="fuego-title-subsection text-white">
                                                     {isEnglish ? promo.titleEn : promo.titleSv}
                                                 </h2>
-                                                <p className="mt-2 text-sm text-gray-300 sm:text-base">
+                                                <p className="mt-2 text-base leading-relaxed text-gray-300">
                                                     {isEnglish ? promo.subtitleEn : promo.subtitleSv}
                                                 </p>
                                             </div>
@@ -191,14 +191,13 @@ export const BootcampFeature = () => {
                                                 href={href}
                                                 target={isExternal ? "_blank" : undefined}
                                                 rel={isExternal ? "noopener noreferrer" : undefined}
-                                                className="group relative inline-flex w-full max-w-xs items-center justify-center gap-2 overflow-hidden rounded-full bg-orange-500 px-7 py-3.5 text-sm font-black uppercase tracking-widest text-white shadow-[0_0_28px_rgba(249,115,22,0.28)] transition-all duration-300 hover:scale-[1.02] hover:bg-orange-600 hover:shadow-[0_0_40px_rgba(249,115,22,0.45)] active:scale-95 sm:w-auto"
+                                                className="fuego-button fuego-button-primary group w-full max-w-xs sm:w-auto"
                                             >
-                                                <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-                                                <span className="relative z-10">
+                                                <span>
                                                     {isEnglish ? promo.ctaEn : promo.ctaSv}
                                                 </span>
                                                 <svg
-                                                    className="relative z-10 h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                                                    className="h-3.5 w-3.5"
                                                     fill="none"
                                                     viewBox="0 0 24 24"
                                                     stroke="currentColor"
@@ -225,7 +224,7 @@ export const BootcampFeature = () => {
                             type="button"
                             onClick={scrollPrev}
                             aria-label={isEnglish ? "Previous promo" : "Föregående"}
-                            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#262626] text-white transition-all duration-200 hover:border-orange-500 hover:bg-orange-500 sm:hidden"
+                            className="fuego-icon-button fuego-button-secondary bg-fuego-surface-raised sm:hidden"
                         >
                             <FaChevronLeft className="h-3.5 w-3.5" />
                         </button>
@@ -254,7 +253,7 @@ export const BootcampFeature = () => {
                             type="button"
                             onClick={scrollNext}
                             aria-label={isEnglish ? "Next promo" : "Nästa"}
-                            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#262626] text-white transition-all duration-200 hover:border-orange-500 hover:bg-orange-500 sm:hidden"
+                            className="fuego-icon-button fuego-button-secondary bg-fuego-surface-raised sm:hidden"
                         >
                             <FaChevronRight className="h-3.5 w-3.5" />
                         </button>

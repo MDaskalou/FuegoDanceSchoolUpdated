@@ -1,7 +1,6 @@
-import React from "react";
+import React, { Suspense } from "react";
 import Hero from "@/components/Hero";
 import SocialProofStrip from "@/components/SocialProofStrip";
-import BootcampFeature from "@/components/BootcampFeature";
 import About from "@/components/About";
 import ScheduleSection from "@/components/Schedule";
 import PriceSection from "@/components/Price";
@@ -27,15 +26,16 @@ export default async function Home({ params }: { params: { lang: string } }) {
             <HomeMotion />
             <Hero />
             <SocialProofStrip lang={lang} />
-            <BootcampFeature />
-            <About lang={lang} />
             <ScheduleSection lang={lang} />
             <PriceSection lang={lang} />
+            <About lang={lang} />
+            <TestimonialsSection lang={lang} />
             <FeatureSection />
             <EventSection showSeeAllButton lang={lang} />
-            <TestimonialsSection lang={lang} />
             <PartnersSection lang={lang} />
-            <InstagramFeed />
+            <Suspense fallback={null}>
+                <InstagramFeed />
+            </Suspense>
         </>
     );
 }

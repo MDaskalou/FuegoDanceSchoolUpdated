@@ -25,7 +25,7 @@ export default async function SocialProofStrip({ lang }: { lang: string }) {
     const t = await getServerT(lang, "testimonialsTranslation");
 
     return (
-        <section id="reviews-overview" aria-labelledby="reviews-overview-title" className="border-y border-white/10 bg-[#171717] px-4 py-5 sm:py-7">
+        <section id="reviews-overview" aria-labelledby="reviews-overview-title" className="border-y border-white/10 bg-fuego-surface-raised px-4 py-5 sm:py-7">
             <div data-fuego-reveal className="mx-auto max-w-3xl">
                 <h2 id="reviews-overview-title" className="mb-3 text-center text-xs font-semibold uppercase tracking-[0.18em] text-gray-400 sm:mb-4">
                     {t("reviewsOverviewTitle")}
