@@ -71,9 +71,9 @@ export const FeatureSection: React.FC<Props> = ({ id = "feature" }) => {
     }
 
     return (
-        <section id={id} className="relative py-12 sm:py-16 text-white overflow-hidden">
+        <section id={id} className="relative py-10 sm:py-16 bg-fuego-surface-base text-white overflow-hidden">
             <div data-fuego-reveal className="container mx-auto max-w-6xl px-4 relative z-10">
-                <div className="group overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#141414] shadow-[0_20px_60px_rgba(0,0,0,0.4)] transition-all duration-500 hover:border-orange-500/20 hover:shadow-[0_24px_70px_rgba(249,115,22,0.1)]">
+                <div className="group overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#141414] shadow-[0_20px_60px_rgba(0,0,0,0.4)] transition-all duration-500 hover:border-orange-500/20 hover:shadow-[0_24px_70px_rgb(var(--fuego-orange-rgb)/0.1)]">
                     {/* Banner – full bredd, naturligt bildformat */}
                     <div className={`relative w-full overflow-hidden ${mondaySocial ? "aspect-[2033/774]" : "aspect-[16/9] sm:aspect-[21/9]"}`}>
                         <Image
@@ -81,17 +81,17 @@ export const FeatureSection: React.FC<Props> = ({ id = "feature" }) => {
                             alt={guided.title}
                             fill
                             className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.01]"
-                            priority
+                            loading="lazy"
                             sizes="(max-width: 768px) 100vw, 1152px"
                         />
                         {!mondaySocial && <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent to-transparent opacity-80" />}
                     </div>
 
                     {/* Innehåll */}
-                    <div className="relative px-5 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-9">
+                    <div className="relative px-4 py-5 sm:px-8 sm:py-8 lg:px-10 lg:py-9">
                         {mondaySocial && (
                             <>
-                                <h2 className="mb-2 text-2xl font-bold">{guided.title}</h2>
+                                <h2 className="fuego-title-subsection mb-2">{guided.title}</h2>
                                 <p className="mb-2 font-semibold text-orange-300">{guided.dates}</p>
                             </>
                         )}
@@ -147,7 +147,7 @@ export const FeatureSection: React.FC<Props> = ({ id = "feature" }) => {
                                 href={SOCIAL_BOOKING_LINK}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-orange-500 px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-orange-500/20 transition-all duration-300 hover:bg-orange-400 hover:shadow-orange-500/35"
+                                className="fuego-button fuego-button-primary w-full shrink-0 lg:w-auto"
                             >
                                 <Sparkles className="h-4 w-4" />
                                 {guided.cta}

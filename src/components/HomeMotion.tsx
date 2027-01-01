@@ -9,7 +9,7 @@ import { useEffect } from "react";
 export default function HomeMotion() {
     useEffect(() => {
         const elements = Array.from(document.querySelectorAll<HTMLElement>("main [data-fuego-reveal]"));
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const reducedMotion = window.matchMedia("(max-width: 639px), (prefers-reduced-motion: reduce)");
         let observer: IntersectionObserver | undefined;
 
         const reset = () => {
@@ -30,9 +30,9 @@ export default function HomeMotion() {
                 }
             }, { threshold: 0 });
 
-            for (const element of elements) {
+            const pending = elements.filter((element) => element.getBoundingClientRect().top > window.innerHeight);
+            for (const element of pending) {
                 // Never hide content already in view, including restored scroll positions.
-                if (element.getBoundingClientRect().top <= window.innerHeight) continue;
                 element.setAttribute("data-fuego-motion", "pending");
                 observer.observe(element);
             }

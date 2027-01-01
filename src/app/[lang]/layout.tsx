@@ -14,13 +14,14 @@ import { GTM_ID } from "@/lib/gtm";
 import { buildRootMetadata } from "@/lib/seo";
 
 const playfair = Playfair_Display({
+    style: ["normal", "italic"],
     subsets: ["latin"],
     variable: "--font-playfair",
     display: "swap",
 });
 
 const lato = Lato({
-    weight: ["300", "400", "700"],
+    weight: ["300", "400", "700", "900"],
     subsets: ["latin"],
     variable: "--font-lato",
     display: "swap",
@@ -58,7 +59,7 @@ export default async function RootLayout({
         <html lang={params.lang} className="scroll-smooth">
             <GoogleTagManager gtmId={GTM_ID} />
             <body
-                className={`${playfair.variable} ${lato.variable} ${greatVibes.variable} font-sans bg-[#121212] text-white antialiased`}
+                className={`${playfair.variable} ${lato.variable} ${greatVibes.variable} font-sans bg-fuego-surface-base text-white antialiased`}
             >
                 {/* beforeInteractive körs före GoogleTagManager (afterInteractive), inklusive återställning från localStorage. */}
                 <Script id="google-consent-mode" strategy="beforeInteractive">
@@ -81,9 +82,12 @@ export default async function RootLayout({
                     resources={resources}
                     lang={params.lang}
                 >
+                    <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[6000] focus:rounded-xl focus:bg-orange-500 focus:px-4 focus:py-3 focus:font-bold focus:text-fuego-on-accent">
+                        {params.lang === "en" ? "Skip to content" : "Hoppa till innehållet"}
+                    </a>
                     <Navbar />
 
-                    <main className="min-h-screen">{children}</main>
+                    <main id="main-content" tabIndex={-1} className="min-h-screen">{children}</main>
 
                     <Footer />
                     <CookieConsent />

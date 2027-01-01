@@ -25,15 +25,15 @@ export default function BookingCompletePage() {
     }, [bookingId, i18n, currentLang]);
 
     return (
-        <main className="relative min-h-screen flex items-center justify-center px-4 pt-20">
+        <div className="relative min-h-screen flex items-center justify-center px-4 pt-20">
             <div className="w-full max-w-2xl bg-[#121212]/90 backdrop-blur-md border border-white/5 p-8 md:p-12 rounded-2xl shadow-2xl text-center">
 
                 <div className="flex justify-center mb-6">
-                    <FaCheckCircle className="text-[#f26722] text-6xl md:text-7xl" />
+                    <FaCheckCircle className="text-orange-500 text-6xl md:text-7xl" />
                 </div>
 
                 {/* Om t() returnerar nyckeln, visas "bookingComplete.title" */}
-                <h1 className="font-playfair text-4xl md:text-5xl font-black text-white mb-4 uppercase tracking-tight">
+                <h1 className="fuego-title-page mb-4 text-white uppercase">
                     {t("bookingComplete.title")}
                 </h1>
 
@@ -46,7 +46,7 @@ export default function BookingCompletePage() {
             <span className="text-gray-400 text-xs uppercase tracking-[0.2em] block mb-1">
               Referensnummer
             </span>
-                        <span className="text-[#f26722] font-mono text-2xl font-bold tracking-wider">
+                        <span className="text-orange-500 font-mono text-2xl font-bold tracking-wider">
               #{bookingId}
             </span>
                     </div>
@@ -63,10 +63,10 @@ export default function BookingCompletePage() {
                     </p>
 
                     <div className="flex justify-center gap-6">
-                        <a href="https://instagram.com/fuegodanceschool" target="_blank" className="text-white hover:text-[#f26722] transition-colors text-3xl">
+                        <a href="https://instagram.com/fuegodanceschool" target="_blank" className="text-white hover:text-orange-500 transition-colors text-3xl">
                             <FaInstagram />
                         </a>
-                        <a href="https://facebook.com/fuegodschool" target="_blank" className="text-white hover:text-[#f26722] transition-colors text-3xl">
+                        <a href="https://facebook.com/fuegodschool" target="_blank" className="text-white hover:text-orange-500 transition-colors text-3xl">
                             <FaFacebook />
                         </a>
                     </div>
@@ -75,12 +75,12 @@ export default function BookingCompletePage() {
                 <div className="mt-12">
                     <Link
                         href={`/${currentLang}`}
-                        className="inline-flex items-center gap-2 border border-[#f26722] text-[#f26722] px-10 py-3 rounded-full font-bold uppercase tracking-widest hover:bg-[#f26722] hover:text-white transition-all group"
+                        className="fuego-button fuego-button-outline group"
                     >
                         TILLBAKA TILL HEM <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
                     </Link>
                 </div>
             </div>
-        </main>
+        </div>
     );
 }

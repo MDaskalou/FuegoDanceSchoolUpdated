@@ -6,6 +6,8 @@
   "widgetDescription": "Book your spot in our upcoming courses. Choose the level that suits you best.",
   "fallbackMessage": "The course list could not be loaded. We are showing the regular booking view instead.",
   "retry": "Try again",
+  "showPrices": "Show prices and discounts",
+  "hidePrices": "Hide prices and discounts",
   "searchCourses": "Search courses",
   "searchPlaceholder": "Course name, level or teacher",
   "filterLevel": "Level",
@@ -21,5 +23,7 @@
   "bookCourse": "Go to booking",
   "joinWaitlist": "Go to waiting list",
   "registrationClosed": "Registration is closed",
-  "bookingUnavailable": "Booking unavailable"
+  "bookingUnavailable": "Booking unavailable",
+  "filterDay": "Day",
+  "allDays": "All days"
 }

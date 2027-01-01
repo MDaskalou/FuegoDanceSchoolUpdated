@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import MarqueeMotion from "@/components/MarqueeMotion";
 
 export interface PartnerOffer {
     name: string;
@@ -30,9 +31,11 @@ interface PartnersCarouselProps {
 function PartnerCard({
     partner,
     labels,
+    isCopy = false,
 }: {
     partner: PartnerOffer;
     labels: PartnersCarouselProps["labels"];
+    isCopy?: boolean;
 }) {
     const [copied, setCopied] = useState(false);
 
@@ -67,7 +70,7 @@ function PartnerCard({
                 {partner.category}
             </p>
             {(!partner.logo || partner.showName) && (
-                <h3 className="mt-4 text-2xl font-semibold">{partner.name}</h3>
+                <h3 className="fuego-title-card mt-4">{partner.name}</h3>
             )}
             <p className={`${partner.logo ? "mt-4" : "mt-2"} flex-1 text-sm leading-relaxed text-gray-400`}>{partner.offer}</p>
 
@@ -84,7 +87,8 @@ function PartnerCard({
                     <button
                         type="button"
                         onClick={copyCode}
-                        className="shrink-0 rounded-full border border-white/10 bg-black/40 px-3 py-2 text-xs font-semibold text-white transition-colors hover:border-orange-500 hover:bg-orange-500"
+                        tabIndex={isCopy ? -1 : undefined}
+                        className="fuego-button fuego-button-secondary fuego-button-compact shrink-0 px-3"
                     >
                         {copied ? labels.copied : labels.copy}
                     </button>
@@ -94,6 +98,7 @@ function PartnerCard({
             {partner.href && (
                 <a
                     href={partner.href}
+                    tabIndex={isCopy ? -1 : undefined}
                     target={partner.href.startsWith("http") ? "_blank" : undefined}
                     rel={partner.href.startsWith("http") ? "noopener noreferrer" : undefined}
                     className="mt-4 text-sm font-semibold text-orange-400 transition-colors hover:text-orange-300"
@@ -110,7 +115,7 @@ export default function PartnersCarousel({ partners, labels }: PartnersCarouselP
     const duration = Math.max(partners.length, 1) * 12;
 
     return (
-        <div className="fuego-marquee group mt-10 snap-x snap-mandatory overflow-x-auto overscroll-x-contain pb-4 sm:overflow-hidden sm:pb-0">
+        <MarqueeMotion className="fuego-marquee group mt-10 snap-x snap-mandatory overflow-x-auto overscroll-x-contain pb-4 sm:overflow-hidden sm:pb-0">
             <div
                 className="fuego-marquee-track flex w-max items-stretch sm:animate-scroll motion-reduce:animate-none group-hover:[animation-play-state:paused]"
                 style={partners.length > 1 ? { animationDuration: `${duration}s` } : undefined}
@@ -119,12 +124,13 @@ export default function PartnersCarousel({ partners, labels }: PartnersCarouselP
                     <div
                         key={`${partner.name}-${index}`}
                         data-fuego-marquee-copy={index >= partners.length ? "" : undefined}
+                        aria-hidden={index >= partners.length ? true : undefined}
                         className={`w-[280px] shrink-0 snap-start pr-8 sm:w-[340px] sm:pr-14 ${index >= partners.length ? "hidden sm:block" : ""}`}
                     >
-                        <PartnerCard partner={partner} labels={labels} />
+                        <PartnerCard partner={partner} labels={labels} isCopy={index >= partners.length} />
                     </div>
                 ))}
             </div>
-        </div>
+        </MarqueeMotion>
     );
 }

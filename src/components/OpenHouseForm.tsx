@@ -281,14 +281,14 @@ export default function OpenHouseForm() {
 
         return (
             <div className="pt-24 pb-16 min-h-screen bg-transparent text-white flex items-center justify-center px-4">
-                <div className="bg-[#1a1a1a] p-8 sm:p-12 rounded-3xl shadow-2xl max-w-xl w-full text-center border border-orange-500/20">
+                <div className="bg-[#1a1a1a] p-4 sm:p-12 rounded-3xl shadow-2xl max-w-xl w-full text-center border border-orange-500/20">
                     <div className="flex justify-center mb-8">
-                        <div className="w-20 h-20 bg-gradient-to-tr from-orange-600 to-orange-400 rounded-full flex items-center justify-center shadow-lg shadow-orange-500/20">
-                            <FaCheckCircle className="w-10 h-10 text-white" />
+                        <div className="w-20 h-20 bg-gradient-to-tr from-orange-600 to-orange-500 rounded-full flex items-center justify-center shadow-lg shadow-orange-500/20">
+                            <FaCheckCircle className="w-10 h-10 text-fuego-on-accent" />
                         </div>
                     </div>
 
-                    <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">
+                    <h1 className="fuego-title-page mb-2 text-white">
                         {t("formSubmittedMessage")}
                     </h1>
 
@@ -312,8 +312,8 @@ export default function OpenHouseForm() {
     return (
         <div className="pt-24 pb-16 min-h-screen bg-transparent text-white">
             <div className="container mx-auto max-w-2xl px-4">
-                <div className="text-center mb-12">
-                    <h1 className="text-4xl sm:text-5xl font-bold mb-4 font-serif">
+                <div className="text-center mb-7 sm:mb-12">
+                    <h1 className="fuego-title-page mb-4">
                         {t("formTitle")}
                     </h1>
                     <p className="text-gray-400 text-lg max-w-xl mx-auto">
@@ -321,7 +321,7 @@ export default function OpenHouseForm() {
                     </p>
                 </div>
 
-                <div className="bg-[#262626] p-6 sm:p-10 rounded-2xl shadow-2xl border border-orange-500/20">
+                <div className="bg-[#262626] p-4 sm:p-10 rounded-2xl shadow-2xl border border-orange-500/20">
                     <form onSubmit={handleSubmit} noValidate className="space-y-6">
                         <div aria-hidden="true" className="absolute -left-[10000px] h-0 overflow-hidden">
                             <label htmlFor="oh_hp">Leave blank</label>
@@ -497,7 +497,7 @@ export default function OpenHouseForm() {
                             />
                         </div>
 
-                        <div ref={turnstileRef} className="min-h-[65px]" />
+                        <div ref={turnstileRef} className="min-h-[65px] min-w-0 overflow-x-auto" />
 
                         {formError && (
                             <p className="text-sm text-red-300" role="alert">{formError}</p>
@@ -508,11 +508,7 @@ export default function OpenHouseForm() {
                                 type="submit"
                                 disabled={isSubmitting}
                                 className="
-                                    w-full bg-orange-500 hover:bg-orange-600 text-white font-bold
-                                    py-4 px-6 rounded-full shadow-2xl transition-all duration-300
-                                    transform hover:scale-[1.02] active:scale-95
-                                    disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100
-                                    text-lg uppercase tracking-wider
+                                    fuego-button fuego-button-primary fuego-button-large w-full
                                 "
                             >
                                 {isSubmitting ? t("submittingButton") : t("submitButton")}

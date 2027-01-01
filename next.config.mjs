@@ -1,3 +1,5 @@
+import { courselyBannerPattern } from './src/lib/courselyImagePolicy.mjs';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     reactStrictMode: true,
@@ -26,6 +28,7 @@ const nextConfig = {
 
     images: {
         remotePatterns: [
+            courselyBannerPattern,
             { protocol: 'https', hostname: 'behold.pictures' },
             { protocol: 'https', hostname: 'scontent-*.cdninstagram.com' },
             { protocol: 'https', hostname: '*.cdninstagram.com' },

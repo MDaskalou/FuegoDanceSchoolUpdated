@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useId } from 'react';
 import { useTranslation } from "react-i18next";
 import { FaChevronDown, FaPlus, FaMinus } from 'react-icons/fa';
 
@@ -15,6 +15,7 @@ interface FAQPageClientProps {
 
 const AccordionItem: React.FC<{ question: Question }> = ({ question }) => {
     const [isOpen, setIsOpen] = useState(false);
+    const answerId = useId();
 
     return (
         <div className={`
@@ -23,8 +24,10 @@ const AccordionItem: React.FC<{ question: Question }> = ({ question }) => {
             ${isOpen ? 'bg-white/5' : 'hover:bg-white/[0.02]'}
         `}>
             <button
+                type="button"
                 onClick={() => setIsOpen(!isOpen)}
-                className="flex justify-between items-center w-full text-left p-5 focus:outline-none group"
+                aria-controls={answerId}
+                className="flex justify-between items-center w-full text-left p-5 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-orange-400 group"
                 aria-expanded={isOpen}
             >
                 <span className={`
@@ -40,7 +43,7 @@ const AccordionItem: React.FC<{ question: Question }> = ({ question }) => {
                     ${isOpen ? 'bg-orange-500 border-orange-500 rotate-180' : 'group-hover:border-orange-500'}
                 `}>
                     {isOpen ? (
-                        <FaMinus className="text-white w-3 h-3" />
+                        <FaMinus className="text-fuego-on-accent w-3 h-3" />
                     ) : (
                         <FaPlus className="text-orange-500 w-3 h-3 group-hover:text-orange-300" />
                     )}
@@ -48,9 +51,8 @@ const AccordionItem: React.FC<{ question: Question }> = ({ question }) => {
             </button>
 
             <div
-                className={`overflow-hidden transition-[max-height, opacity] duration-500 ease-in-out ${
-                    isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                }`}
+                id={answerId}
+                hidden={!isOpen}
             >
                 <div className="px-5 pb-6 pt-0 text-sm sm:text-base text-gray-400 leading-relaxed">
                     {question.a}
@@ -66,8 +68,9 @@ const AccordionCategory: React.FC<{ category: Category; defaultOpen?: boolean }>
     return (
         <div className="w-full mb-6 rounded-2xl bg-[#262626] border border-white/5 shadow-xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:border-orange-500/20">
             <button
+                type="button"
                 onClick={() => setIsCategoryOpen(!isCategoryOpen)}
-                className="w-full p-6 flex justify-between items-center text-left focus:outline-none group bg-gradient-to-r from-[#262626] to-[#2a2a2a]"
+                className="w-full p-6 flex justify-between items-center text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-orange-400 group bg-gradient-to-r from-[#262626] to-[#2a2a2a]"
                 aria-controls={`faq-panel-${category.id}`}
                 aria-expanded={isCategoryOpen}
             >
@@ -85,9 +88,7 @@ const AccordionCategory: React.FC<{ category: Category; defaultOpen?: boolean }>
 
             <div
                 id={`faq-panel-${category.id}`}
-                className={`overflow-hidden transition-[max-height] duration-700 ease-in-out ${
-                    isCategoryOpen ? 'max-h-[2000px]' : 'max-h-0'
-                }`}
+                hidden={!isCategoryOpen}
             >
                 <div className="bg-[#1f1f1f] border-t border-white/5">
                     {category.questions.map((q, qIndex) => (
@@ -134,7 +135,7 @@ export default function FAQPageClient({ params }: FAQPageClientProps) {
 
             <div className="container mx-auto max-w-3xl px-4">
                 <div className="text-center mb-12 pt-8">
-                    <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4">
+                    <h1 className="fuego-title-page mb-4">
                         {t('faqPageTitle', { defaultValue: 'Vanliga frågor' })}
                     </h1>
                     <div className="w-24 h-1 bg-orange-500 mx-auto rounded-full"></div>

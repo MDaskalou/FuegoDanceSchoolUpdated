@@ -6,6 +6,8 @@
   "widgetDescription": "Boka din plats i våra kommande kurser. Välj den nivå som passar dig bäst.",
   "fallbackMessage": "Kurslistan kunde inte laddas. Vi visar den vanliga bokningsvyn istället.",
   "retry": "Försök igen",
+  "showPrices": "Visa priser och rabatter",
+  "hidePrices": "Dölj priser och rabatter",
   "searchCourses": "Sök kurser",
   "searchPlaceholder": "Kursnamn, nivå eller instruktör",
   "filterLevel": "Nivå",
@@ -21,5 +23,7 @@
   "bookCourse": "Till bokning",
   "joinWaitlist": "Till väntelistan",
   "registrationClosed": "Bokningen är stängd",
-  "bookingUnavailable": "Bokning ej tillgänglig"
+  "bookingUnavailable": "Bokning ej tillgänglig",
+  "filterDay": "Dag",
+  "allDays": "Alla dagar"
 }

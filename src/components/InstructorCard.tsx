@@ -31,10 +31,10 @@ const InstructorCard: React.FC<InstructorCardProps> = ({ instructor, index }) =>
     const [isExpanded, setIsExpanded] = useState(false);
 
     const cardClasses = `
-        bg-[#262626] p-6 rounded-2xl shadow-xl border border-orange-500/30 
+        bg-[#262626] p-4 sm:p-6 rounded-2xl shadow-xl border border-orange-500/30
         transition-all duration-500 ease-in-out hover:shadow-orange-500/30 hover:shadow-2xl 
-        transform hover:scale-[1.02] relative flex flex-col h-full
-        ${isExpanded ? 'scale-[1.02] z-10' : 'z-0'}
+        transform sm:hover:scale-[1.02] relative flex flex-col h-full
+        ${isExpanded ? 'sm:scale-[1.02] z-10' : 'z-0'}
     `;
     const imageFrameClasses = `
         relative w-full mb-5 overflow-hidden rounded-xl shadow-inner
@@ -56,7 +56,7 @@ const InstructorCard: React.FC<InstructorCardProps> = ({ instructor, index }) =>
             </div>
 
             {/* Namn & Fokus */}
-            <h3 className="text-3xl font-bold mb-2 text-orange-500">{instructor.name}</h3>
+            <h3 className="fuego-title-subsection mb-2 text-orange-500">{instructor.name}</h3>
             <p className="text-sm italic text-gray-400 mb-4 border-b border-white/10 pb-4">
                 <span className="font-semibold text-gray-300 uppercase tracking-wider text-xs">
                     {t('focusLabel', { defaultValue: 'Fokus:' })}
@@ -138,9 +138,7 @@ const InstructorCard: React.FC<InstructorCardProps> = ({ instructor, index }) =>
             <button
                 onClick={() => setIsExpanded(!isExpanded)}
                 className="
-                    w-full mt-auto py-3 rounded-xl bg-orange-500 text-white font-bold
-                    transition-all duration-300 hover:bg-orange-600 hover:scale-[1.02] hover:shadow-lg
-                    flex items-center justify-center gap-2 group
+                    fuego-button fuego-button-secondary w-full mt-auto group
                 "
             >
                 {isExpanded ? (
@@ -159,7 +157,7 @@ const InstructorCard: React.FC<InstructorCardProps> = ({ instructor, index }) =>
             {/* Star Badge för huvudinstruktörer */}
             {instructor.role === 'main' && (
                 <div
-                    className="absolute top-4 right-4 bg-orange-500 text-white p-2 rounded-full shadow-lg z-20"
+                    className="absolute top-4 right-4 bg-orange-500 text-fuego-on-accent p-2 rounded-full shadow-lg z-20"
                     title="Huvudinstruktör"
                 >
                     <FaStar className="w-4 h-4" />

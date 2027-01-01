@@ -2,7 +2,6 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -33,7 +32,7 @@ const PortraitEventCard: React.FC<{ event: EventItem; ctaLabel: string }> = ({ e
         : event.description;
 
     return (
-        <div className="group relative flex flex-col rounded-3xl overflow-hidden bg-[#1c1c1c] border border-white/8 shadow-2xl h-full transition-transform duration-500 hover:scale-[1.015]">
+        <div className="group relative flex flex-col rounded-3xl overflow-hidden bg-[#1c1c1c] border border-white/8 shadow-2xl h-full transition-transform duration-300 motion-safe:hover:scale-[1.015] motion-reduce:transition-none">
 
             {/* ── Image (portrait ratio) ── */}
             <div
@@ -45,7 +44,7 @@ const PortraitEventCard: React.FC<{ event: EventItem; ctaLabel: string }> = ({ e
                     alt={event.title}
                     fill
                     sizes="(max-width: 768px) 90vw, 45vw"
-                    className={`${event.imageFit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-700 group-hover:scale-105`}
+                    className={`${event.imageFit === "contain" ? "object-contain" : "object-cover"} transition-transform duration-300 motion-safe:group-hover:scale-105 motion-reduce:transition-none`}
                 />
 
                 {/* Bottom gradient so text floats over image */}
@@ -66,7 +65,7 @@ const PortraitEventCard: React.FC<{ event: EventItem; ctaLabel: string }> = ({ e
             </div>
 
             {/* ── Card body ── */}
-            <div className="flex flex-col flex-1 p-6 gap-3">
+            <div className="flex flex-col flex-1 p-4 gap-3 sm:p-6">
 
                 {/* Location */}
                 <div className="flex items-center gap-1.5 text-gray-400 text-sm">
@@ -92,7 +91,7 @@ const PortraitEventCard: React.FC<{ event: EventItem; ctaLabel: string }> = ({ e
                 )}
 
                 {/* Title */}
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-orange-500 leading-tight tracking-tight">
+                <h3 className="fuego-title-subsection text-orange-500">
                     {event.title}
                 </h3>
 
@@ -107,11 +106,7 @@ const PortraitEventCard: React.FC<{ event: EventItem; ctaLabel: string }> = ({ e
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
                     className="
-            mt-2 inline-flex items-center justify-center gap-2
-            bg-orange-500 hover:bg-orange-600 active:bg-orange-700
-            text-white font-bold text-sm px-5 py-3 rounded-2xl
-            transition-colors duration-200 shadow-lg shadow-orange-500/20
-            group/btn
+            fuego-button fuego-button-primary mt-2 group/btn
           "
                 >
                     {ctaLabel}
@@ -129,23 +124,13 @@ const EventCarousel: React.FC<EventCarouselProps> = ({
     events,
     ctaLabel = "Läs mer & Boka",
 }) => {
-    const autoplay = React.useRef(
-        Autoplay({
-            delay: 7000,
-            stopOnInteraction: true,
-            stopOnMouseEnter: true,
-            breakpoints: { "(prefers-reduced-motion: reduce)": { active: false } },
-        })
-    );
-
     const [emblaRef, emblaApi] = useEmblaCarousel(
         {
             loop: true,
             align: "start",
             slidesToScroll: 1,
             breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
-        },
-        [autoplay.current]
+        }
     );
 
     const [selectedIndex, setSelectedIndex] = useState(0);
@@ -196,11 +181,7 @@ const EventCarousel: React.FC<EventCarouselProps> = ({
                     aria-label="Föregående event"
                     className="
             absolute left-0 top-1/2 -translate-y-1/2 -translate-x-5
-            z-10 hidden md:flex items-center justify-center
-            w-11 h-11 rounded-full
-            bg-[#262626] border border-white/10 text-white
-            hover:bg-orange-500 hover:border-orange-500
-            transition-all duration-200 shadow-md
+            fuego-icon-button fuego-button-secondary z-10 hidden bg-fuego-surface-raised md:inline-flex
           "
                 >
                     <FaChevronLeft className="w-4 h-4" />
@@ -212,11 +193,7 @@ const EventCarousel: React.FC<EventCarouselProps> = ({
                     aria-label="Nästa event"
                     className="
             absolute right-0 top-1/2 -translate-y-1/2 translate-x-5
-            z-10 hidden md:flex items-center justify-center
-            w-11 h-11 rounded-full
-            bg-[#262626] border border-white/10 text-white
-            hover:bg-orange-500 hover:border-orange-500
-            transition-all duration-200 shadow-md
+            fuego-icon-button fuego-button-secondary z-10 hidden bg-fuego-surface-raised md:inline-flex
           "
                 >
                     <FaChevronRight className="w-4 h-4" />
@@ -224,11 +201,11 @@ const EventCarousel: React.FC<EventCarouselProps> = ({
 
                 {/* Viewport — padding gives room so side arrows don't overlap cards */}
                 <div className="overflow-hidden px-2 md:px-8" ref={emblaRef}>
-                    <div className="flex gap-6 md:gap-10 touch-pan-y items-stretch">
+                    <div className="flex gap-3 sm:gap-6 md:gap-10 touch-pan-y items-stretch">
                         {events.map((event) => (
                             <div
                                 key={event.id}
-                                className="flex-none w-[75%] sm:w-[42%] lg:w-[38%] min-w-0"
+                                className="flex-none w-[88%] sm:w-[42%] lg:w-[38%] min-w-0"
                             >
                                 <PortraitEventCard event={event} ctaLabel={ctaLabel} />
                             </div>
@@ -242,14 +219,14 @@ const EventCarousel: React.FC<EventCarouselProps> = ({
                 <button
                     onClick={scrollPrev}
                     aria-label="Föregående event"
-                    className="flex items-center justify-center w-11 h-11 rounded-full bg-[#262626] border border-white/10 text-white hover:bg-orange-500 hover:border-orange-500 transition-all duration-200"
+                    className="fuego-icon-button fuego-button-secondary bg-fuego-surface-raised"
                 >
                     <FaChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                     onClick={scrollNext}
                     aria-label="Nästa event"
-                    className="flex items-center justify-center w-11 h-11 rounded-full bg-[#262626] border border-white/10 text-white hover:bg-orange-500 hover:border-orange-500 transition-all duration-200"
+                    className="fuego-icon-button fuego-button-secondary bg-fuego-surface-raised"
                 >
                     <FaChevronRight className="w-4 h-4" />
                 </button>

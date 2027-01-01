@@ -58,7 +58,7 @@ export default async function GiftCardPage({
     };
 
     return (
-        <section className="bg-[#121212] px-4 pb-20 pt-32 text-white sm:pt-36">
+        <section className="bg-fuego-surface-base px-4 pb-14 pt-24 text-white sm:pb-20 sm:pt-36">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -68,7 +68,7 @@ export default async function GiftCardPage({
                 <p className="text-sm font-bold uppercase tracking-[0.18em] text-orange-400">
                     {t("eyebrow")}
                 </p>
-                <h1 className="mt-3 max-w-3xl font-serif text-3xl font-bold leading-tight sm:text-5xl">
+                <h1 className="fuego-title-page mt-3 max-w-3xl">
                     {t("title")}
                 </h1>
                 <p className="mt-4 max-w-3xl text-base leading-relaxed text-gray-300 sm:text-lg">
@@ -107,14 +107,14 @@ export default async function GiftCardPage({
                         href={GIFT_CARD_CHECKOUT_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-orange-500 px-7 py-3.5 text-sm font-black uppercase tracking-widest text-white shadow-[0_0_28px_rgba(249,115,22,0.28)] transition-all duration-300 hover:bg-orange-600"
+                        className="fuego-button fuego-button-primary"
                     >
                         <ShoppingCart className="h-4 w-4" />
                         {t("cta")}
                     </a>
                     <Link
                         href={`/${lang}/courses`}
-                        className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-7 py-3.5 text-sm font-bold uppercase tracking-widest text-white transition-all duration-300 hover:border-orange-400 hover:text-orange-300"
+                        className="fuego-button fuego-button-secondary"
                     >
                         {t("ctaSecondary")}
                     </Link>

@@ -22,17 +22,17 @@ export default async function CoursePriceOverview({ lang }: { lang: string }) {
     const specialCourses = courses.filter((course) => course.noteKey);
 
     return (
-        <section aria-labelledby="course-prices-title" className="mb-8 rounded-2xl border border-orange-500/25 bg-[#262626] p-5 shadow-lg sm:p-6">
+        <section aria-labelledby="course-prices-title" className="mb-5 rounded-2xl border border-orange-500/25 bg-[#262626] p-3 shadow-lg sm:mb-8 sm:p-6">
             <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-                <h2 id="course-prices-title" className="text-2xl font-bold font-serif text-white">{t("priceTitle")}</h2>
+                <h2 id="course-prices-title" className="fuego-title-subsection text-white">{t("priceTitle")}</h2>
                 <p className="text-sm font-semibold text-orange-400">{t("discountMultiCourse")}</p>
             </div>
 
-            <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+            <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5 lg:grid-cols-6">
                 {courses.map((course) => (
-                    <div key={course.labelKey ?? course.count} className={`min-w-0 rounded-xl border p-3 sm:p-4 ${course.labelKey ? "border-orange-500/40 bg-orange-500/5" : "border-white/10 bg-[#1a1a1a]"}`}>
+                    <div key={course.labelKey ?? course.count} className={`min-w-0 rounded-xl border p-2.5 sm:p-4 ${course.labelKey ? "border-orange-500/40 bg-orange-500/5" : "border-white/10 bg-[#1a1a1a]"}`}>
                         <dt className="mb-1 text-sm font-medium text-gray-300">{courseLabel(course)}</dt>
-                        <dd className="whitespace-nowrap text-lg font-bold tabular-nums text-white sm:text-xl">{formatPrice(course.price)}</dd>
+                        <dd className="break-words text-base font-bold tabular-nums text-white sm:whitespace-nowrap sm:text-xl">{formatPrice(course.price)}</dd>
                         {Boolean(course.saving && course.saving > 0) && (
                             <dd className="mt-1 text-xs font-medium text-emerald-300">{t("savingPrefix")} {formatPrice(course.saving!)}</dd>
                         )}

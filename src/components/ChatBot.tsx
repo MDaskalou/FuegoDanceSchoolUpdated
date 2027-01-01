@@ -131,8 +131,8 @@ export default function ChatBot() {
                 <div className="mb-4 w-[350px] sm:w-[420px] h-[540px] bg-[#0b1220] rounded-2xl shadow-2xl flex flex-col border border-gray-800 overflow-hidden text-white animate-in fade-in zoom-in-95 duration-200">
                     <div className="p-4 flex items-center justify-between border-b border-gray-800 bg-[#071024]">
                         <div className="flex items-center gap-3">
-                            <div className="bg-gradient-to-r from-orange-500 to-red-500 p-2 rounded-lg">
-                                <Sparkles className="text-white" size={16} />
+                            <div className="bg-gradient-to-r from-orange-500 to-orange-600 p-2 rounded-lg">
+                                <Sparkles className="text-fuego-on-accent" size={16} />
                             </div>
                             <div>
                                 <h3 className="font-bold text-sm leading-none">Bachata Assistent</h3>
@@ -161,7 +161,7 @@ export default function ChatBot() {
                             <div key={m.id} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                                 <div className={`p-3 rounded-2xl text-[13px] max-w-[85%] leading-relaxed shadow-sm ${
                                     m.role === 'user'
-                                        ? 'bg-gradient-to-br from-orange-500 to-red-600 text-white rounded-tr-none'
+                                        ? 'bg-gradient-to-br from-orange-500 to-orange-600 text-fuego-on-accent rounded-tr-none'
                                         : 'bg-gray-800 text-gray-100 rounded-tl-none border border-gray-700'
                                 }`}>
                                     {m.content || '...'}
@@ -193,7 +193,7 @@ export default function ChatBot() {
                         <button
                             type="submit"
                             disabled={isLoading || !input.trim()}
-                            className="bg-orange-500 hover:bg-orange-600 text-white p-2 rounded-full disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg"
+                            className="fuego-icon-button fuego-button-primary"
                         >
                             <Send size={18} />
                         </button>
@@ -203,7 +203,7 @@ export default function ChatBot() {
 
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="bg-orange-500 hover:bg-orange-600 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all hover:scale-110 active:scale-95"
+                className="fuego-icon-button fuego-button-primary h-14 w-14 shadow-lg"
             >
                 {isOpen ? <X size={28} /> : <MessageCircle size={28} />}
             </button>
