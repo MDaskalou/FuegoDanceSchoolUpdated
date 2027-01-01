@@ -1,5 +1,6 @@
 ﻿import type { Metadata } from "next";
 import CoursesPageClient from "@/components/CoursePageClient";
+import CoursePriceOverview from "@/components/CoursePriceOverview";
 import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
@@ -26,5 +27,5 @@ export async function generateMetadata({
 }
 
 export default function CoursesPage({ params }: { params: { lang: string } }) {
-    return <CoursesPageClient params={params} />;
+    return <CoursesPageClient params={params} priceOverview={<CoursePriceOverview lang={params.lang} />} />;
 }

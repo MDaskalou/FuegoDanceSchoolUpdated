@@ -1,7 +1,25 @@
-﻿{
+{
   "loadingMessage": "Laddar kurser...",
   "errorMessage": "Kunde inte ladda kurser. Försök igen senare.",
   "noCoursesMessage": "Inga kurser tillgängliga just nu.",
   "widgetTitle": "Våra Kurser & Schema",
-  "widgetDescription": "Boka din plats i våra kommande kurser. Välj den nivå som passar dig bäst."
+  "widgetDescription": "Boka din plats i våra kommande kurser. Välj den nivå som passar dig bäst.",
+  "fallbackMessage": "Kurslistan kunde inte laddas. Vi visar den vanliga bokningsvyn istället.",
+  "retry": "Försök igen",
+  "searchCourses": "Sök kurser",
+  "searchPlaceholder": "Kursnamn, nivå eller instruktör",
+  "filterLevel": "Nivå",
+  "allLevels": "Alla nivåer",
+  "courseCount_one": "{{count}} kurs",
+  "courseCount_other": "{{count}} kurser",
+  "noMatchingCourses": "Inga kurser matchar din sökning.",
+  "clearFilters": "Rensa filter",
+  "priceUnavailable": "Pris ej tillgängligt",
+  "bookedPlaces": "Bokade platser",
+  "readMore": "Läs mer",
+  "readLess": "Visa mindre",
+  "bookCourse": "Till bokning",
+  "joinWaitlist": "Till väntelistan",
+  "registrationClosed": "Bokningen är stängd",
+  "bookingUnavailable": "Bokning ej tillgänglig"
 }
